@@ -6,7 +6,7 @@
   <title>New York vs. Tennessee: the Dunkin' wager · Jacob Thompson GIS Portfolio</title>
   <meta name="description" content="A data-backed answer to an office bet: which state has more Dunkin' locations, New York or Tennessee? 2025 data, validated and mapped.">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261203">
   <style>
     .scoreboard { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; max-width: 520px; }
     .score { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 14px; }
@@ -129,7 +129,7 @@
   </footer>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="../js/config.js"></script>
+  <script src="../js/config.js?v=20261203"></script>
   <script>
     // Colors are checked in tools/check_contrast.py
     const PURPLE = "#7b5cc4", ORANGE = "#ffa94d";
@@ -166,6 +166,6 @@
         : `<strong>${esc(p.NAME)} County, ${STATE[p.state] || ""}</strong><br>${Number(p.stores) === 1 ? "1 location" : Number(p.stores).toLocaleString("en-US") + " locations"}`,
     };
   </script>
-  <script src="../js/story.js"></script>
+  <script src="../js/story.js?v=20261203"></script>
 </body>
 </html>
