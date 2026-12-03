@@ -24,11 +24,15 @@ This portfolio is itself a map. Every project is a glowing pin on a dark basemap
 **Information for Humans** · Data Visualization Intern · Phoenix, AZ · 2023 to 2024
 - Analyzed multi-county engagement datasets in ArcGIS Pro and produced publication-quality maps for stakeholders and funding advocacy.
 
+**Village of Owego flood-risk screening** · Binghamton University Environmental Studies Program · 2023 to 2026
+- Built a flood-risk environmental screening simulation with ESRI geoprocessing, working with the Village of Owego planning subcommittee and using community and stakeholder input to set the model parameters.
+
+## Other Digital Resource Roles
+
 **Binghamton University Digital Data Studies and DH Lab** · Department Intern · 2025 to 2026
 - Designed accessible instructional modules for 500+ students per semester, meeting ADA and WCAG standards.
 
-**Projects**
-- Flood-risk environmental screening simulation for the Village of Owego, built with ESRI geoprocessing and community input.
+## Projects
 - A Python package that generates site screening reports from live federal environmental data services.
 
 ## Skills

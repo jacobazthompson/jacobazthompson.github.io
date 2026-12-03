@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>New York vs. Tennessee: the Dunkin' wager · Azriel GIS Portfolio</title>
+  <title>New York vs. Tennessee: the Dunkin' wager · Jacob Thompson GIS Portfolio</title>
   <meta name="description" content="A data-backed answer to an office bet: which state has more Dunkin' locations, New York or Tennessee? 2025 data, validated and mapped.">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="../css/style.css">
@@ -43,18 +43,19 @@
 
       <div class="steps">
         <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="outlines">
-          <h2>The bet</h2>
-          <p>The question: does New York or Tennessee have more Dunkin' locations? Rather than argue, I pulled the 2025 business listings for both states, checked them, and mapped them.</p>
+          <h2>A landslide wager turned to a data project:</h2>
+          <p>A friendly conversation turned into a wager during my internship at metro water services. I was enjoying a coffee from Dunkin', when I was approached and was asked how I was enjoying a taste of the South; to which I replied that Dunkin' was a staple in the Northern States. My coworker doubted it, and refused to let a simple web search suffice. We bet a coffee to whoever could create the most compelling evidence of Dunkin's regional claim.</p>
         </section>
 
         <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="outlines,stores">
-          <h2>Every location, mapped</h2>
-          <p>Each orange dot is an operating Dunkin'. New York has 1,161, Tennessee has 75. That's about 15 New York stores for every one in Tennessee.</p>
+          <h2>Every location, mapped.</h2>
+          <p>I geolocated every dunkin location by developing a specialized web-scraper script to pull all the addresses of every dunkin in each state tab, and put them in a csv. I then geocoded them, and cross-referenced a sample count with google maps.</p>
+          <p>New York counted 1,161, while Tennessee only 75. That's about 15 New York stores for every one in Tennessee. Check. Mate.</p>
         </section>
 
         <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="counties,outlines,stores">
-          <h2>Counties with at least one Dunkin'</h2>
-          <p>Purple counties have at least one location. In New York, that's 58 of 62 counties. Only Hamilton, Schoharie, Washington and Wyoming go without. In Tennessee, it's 29 of 95.</p>
+          <h2>But I wasn't done.</h2>
+          <p>I wanted to ensure every metric could be proven no matter how my opponent flipped the information. I counted all counties with at least one Dunkin', and filled it in with purple. In New York, that's 58 of 62 counties. Only Hamilton, Schoharie, Washington and Wyoming go without. In Tennessee, it's 29 of 95.</p>
         </section>
 
         <section class="step" data-center="-73.9,40.72" data-zoom="9.6" data-layers="counties,outlines,stores">
@@ -63,8 +64,9 @@
         </section>
 
         <section class="step" data-center="-85.8,35.85" data-zoom="6.4" data-layers="counties,outlines,stores">
+          <p>What started as a silly premise resulted in an interesting project. While I knew New York would obviously have more Dunkin's, I was curious on how far I could break it down. Here's what I found:</p>
           <h2>Tennessee's Dunkin' follows its cities</h2>
-          <p>Tennessee's locations cluster in Knox County (12), Davidson (10) and Shelby (7), around Knoxville, Nashville and Memphis.</p>
+          <p>Tennessee Dunkin locations cluster in urban areas: Knox County (12), Davidson (10) and Shelby (7), respectively representing Knoxville, Nashville and Memphis.</p>
           <p>Even adjusted for population, New York leads: about 5.7 locations per 100,000 residents, against about 1.1 in Tennessee (2020 Census).</p>
         </section>
 
@@ -83,8 +85,8 @@
         <table>
           <thead><tr><th scope="col">Dataset</th><th scope="col">Provider</th><th scope="col">Used for</th></tr></thead>
           <tbody>
-            <tr><td>Business listings for Dunkin' Donuts, NY and TN (2025)</td><td>Infogroup, exported from an online mapping service</td><td>Store locations</td></tr>
-            <tr><td>Store list from a web scraper</td><td>Independent scrape (2025)</td><td>Cross-checking counts</td></tr>
+            <tr><td>Dunkin' store addresses, NY and TN (2025)</td><td>Web scraper I built</td><td>Store locations</td></tr>
+            <tr><td>Business listings for Dunkin' Donuts, NY and TN (2025)</td><td>Infogroup, exported from an online mapping service</td><td>Cross-checking counts</td></tr>
             <tr><td>Counties (shoreline)</td><td>NYS GIS Program Office, NYS Civil Boundaries</td><td>New York counties</td></tr>
             <tr><td><a href="https://hub.arcgis.com/datasets/tnmap::tn-county-boundaries/about">TN County Boundaries</a></td><td>TNMap, State of Tennessee (ArcGIS Hub)</td><td>Tennessee counties</td></tr>
             <tr><td>2020 Census population</td><td>US Census Bureau</td><td>Locations per 100,000 residents</td></tr>
@@ -94,23 +96,23 @@
 
       <h3>Method</h3>
       <ol>
-        <li>Exported every Dunkin' listing in New York and Tennessee from an online service (Infogroup data, 2025).</li>
-        <li>Cross-referenced the listings against a web-scraped store list, and deleted locations that are no longer operating.</li>
+        <li>Built a web scraper that pulled the address of every Dunkin' in New York and Tennessee into a CSV.</li>
+        <li>Geocoded the addresses, cross-referenced them against exported Infogroup listings, and deleted locations that are no longer operating.</li>
         <li>Joined each store to the county it falls in, and flagged counties with at least one store.</li>
       </ol>
 
       <h3>Validation</h3>
       <ul>
-        <li>Counts were checked against an independent web-scraped list before the bet was called.</li>
+        <li>Counts were checked against the exported Infogroup listings, and a sample was checked in Google Maps, before the bet was called.</li>
         <li>Closed locations were removed by hand.</li>
-        <li>For this web version, duplicate listing IDs were removed: 19 in New York and 5 in Tennessee, the same store listed twice. One listing in Greenwich, Connecticut, which had come in with the New York export, was also dropped. That changed the totals from 1,181 to 1,161 and from 80 to 75. New York still wins by a mile.</li>
+        <li>For this web version, duplicate store IDs were removed: 19 in New York and 5 in Tennessee, the same store listed twice. One store in Greenwich, Connecticut, which had come in with the New York results, was also dropped. That changed the totals from 1,181 to 1,161 and from 80 to 75. New York still wins by a mile.</li>
         <li>Every remaining store falls inside a county in its own state.</li>
       </ul>
 
       <h3>Limits</h3>
       <ul>
-        <li>Business listings lag reality. Stores open and close faster than any database updates.</li>
-        <li>Two Tennessee listings share one address on Phillip Fulmer Ave in Knoxville. They have different IDs, so both are kept.</li>
+        <li>Store lists lag reality. Stores open and close faster than any website or database updates.</li>
+        <li>Two Tennessee stores share one address on Phillip Fulmer Ave in Knoxville. They have different IDs, so both are kept.</li>
         <li>Five New York stores were geocoded as "tied" (the address matched more than one candidate spot), so their dots may be slightly off. They are real stores and stay in the count.</li>
         <li>A county counts as purple whether it has 1 store or 142. Click a county for its actual count.</li>
         <li>This map answers a bet. It says nothing about the coffee.</li>
@@ -122,7 +124,7 @@
   </main>
 
   <footer>
-    Data: Infogroup (2025), NYS GIS Program Office, TNMap, US Census Bureau · Basemap © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ·
+    Data: Dunkin' store addresses (own web scraper, 2025), Infogroup (2025), NYS GIS Program Office, TNMap, US Census Bureau · Basemap © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ·
     <a href="../index.html">Back to all projects</a>
   </footer>
 
