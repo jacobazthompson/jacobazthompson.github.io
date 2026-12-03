@@ -34,44 +34,5 @@
     "zoom": 6.3,
     "summary": "A friendly office bet settled with validated 2025 data: New York has 1,161 Dunkin' locations to Tennessee's 75, and 58 of its 62 counties have at least one.",
     "url": "projects/dunkin-ny-tn.html"
-  },
-  {
-    "id": "nyc-flood",
-    "title": "New York flood exposure",
-    "place": "New York City, New York",
-    "center": [
-      -73.93,
-      40.66
-    ],
-    "zoom": 10.4,
-    "summary": "PLACEHOLDER: Which neighborhoods and critical facilities sit in the highest coastal and stormwater flood exposure classes?",
-    "url": "projects/nyc-flood.html",
-    "draft": true
-  },
-  {
-    "id": "oregon-wildfire",
-    "title": "Oregon wildfire burn severity",
-    "place": "Western Cascades, Oregon",
-    "center": [
-      -122.15,
-      44.85
-    ],
-    "zoom": 9.8,
-    "summary": "PLACEHOLDER EXAMPLE: How badly did a Cascades wildfire burn, and where did it burn hottest? Mapped from before and after Landsat images.",
-    "url": "projects/oregon-wildfire.html",
-    "draft": true
-  },
-  {
-    "id": "chicago-transit",
-    "title": "Chicago transit access",
-    "place": "Chicago, Illinois",
-    "center": [
-      -87.69,
-      41.87
-    ],
-    "zoom": 10.3,
-    "summary": "PLACEHOLDER EXAMPLE: How long is the walk to frequent transit, and who is left more than half an hour away?",
-    "url": "projects/chicago-transit.html",
-    "draft": true
   }
 ]

@@ -58,16 +58,12 @@ about.html                     About page: experience, skills, education and map
 projects/binghamton-alumni.html Story page: where Binghamton alumni live
 projects/coachella-valley.html Story page: vegetation change
 projects/dunkin-ny-tn.html     Story page: Dunkin' locations in NY and TN
-projects/nyc-flood.html        Draft story page (hidden): flood exposure, sample data
-projects/chicago-transit.html  Draft story page (hidden): transit access, sample data
-projects/oregon-wildfire.html  Draft story page (hidden): burn severity, sample data
 data/projects.json             The list of pins: title, place, center, zoom, summary, url
-data/*.geojson                 Map data for each story (the three drafts use synthetic data)
+data/*.geojson                 Map data for each story
 css/style.css                  All styles
 js/config.js                   Basemap URL, reduced motion check, fallback basemap
 js/home.js                     Homepage pins, fly-to and project card
 js/story.js                    Scrollytelling engine shared by every story page
-tools/make_placeholder_data.py Generates the synthetic GeoJSON
 tools/export_for_web.py        Converts an analysis layer (GeoPackage, shapefile, geodatabase) to small web GeoJSON
 tools/check_contrast.py        Checks map colors against the basemap (WCAG 1.4.11)
 .nojekyll                      Tells GitHub Pages to serve files as they are
@@ -103,7 +99,7 @@ All links are relative, so the site works in a subfolder like this without chang
 
 ### Accessibility choices
 
-- **Color ramps.** Vegetation change uses ColorBrewer BrBG, a diverging brown to teal scheme. Flood exposure uses the upper part of viridis, transit access uses cividis, and burn severity uses the upper part of inferno. All four stay distinguishable for the common types of color vision deficiency. Lightness rises with magnitude, so the important values stand out on a dark map.
+- **Color ramps.** Vegetation change uses ColorBrewer BrBG, a diverging brown to teal scheme. Alumni density uses a green sequential ramp, and the Dunkin' map pairs a purple county fill with orange points. All of them stay distinguishable for the common types of color vision deficiency. Lightness rises with magnitude, so the important values stand out on a dark map.
 - **Contrast.** `python3 tools/check_contrast.py` shows that every meaningful map color reaches at least 3:1 against the basemap land color, and the text and UI colors reach well over 4.5:1.
 - **Not color alone.** Legends have text labels, strong values are also outlined, and every feature's value can be read by clicking it.
 - **Keyboard and screen readers.** Pins are real buttons with names, the project list duplicates the pins, skip links jump past the maps, and the story announces map changes through a live region.

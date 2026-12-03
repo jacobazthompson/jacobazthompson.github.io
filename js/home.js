@@ -87,7 +87,7 @@ window.PORTFOLIO.getStyle().then(function (basemap) {
         listButtons[p.id] = b;
       });
 
-      // Deep link: index.html#nyc-flood opens that project.
+      // Deep link: index.html#dunkin-ny-tn opens that project.
       const fromHash = projects.find((p) => "#" + p.id === location.hash);
       if (fromHash) map.once("load", () => select(fromHash));
     })

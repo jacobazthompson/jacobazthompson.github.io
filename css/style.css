@@ -5,10 +5,10 @@
   --panel-border: #2a3139;
   --text: #e8ecef;
   --muted: #a9b4bf;
-  --accent: #ffc857;      /* pin glow + links, 12.5:1 on the basemap */
+  --accent: #ff8c42;      /* orange: pin glow + links, 8.4:1 on the basemap */
   --focus: #7cc4ff;
   --radius: 10px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace;  /* code-editor (SQL) style */
 }
 
 * { box-sizing: border-box; }
@@ -23,10 +23,6 @@ h1, h2, h3 { line-height: 1.2; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Placeholder marker, so nothing fake is mistaken for real work */
-.placeholder { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-  color: #111; background: var(--accent); border-radius: 4px; padding: 1px 6px; vertical-align: middle; }
-.placeholder-block { border-left: 4px solid var(--accent); padding-left: 12px; }
 
 /* ---------- Homepage ---------- */
 .home { height: 100vh; height: 100dvh; overflow: hidden; }
@@ -52,8 +48,8 @@ h1, h2, h3 { line-height: 1.2; }
 
 /* Glowing pin. The glow is a static halo plus a pulse that stops under reduced motion */
 .pin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: var(--accent); cursor: pointer; padding: 0;
-  box-shadow: 0 0 6px 2px rgba(255, 200, 87, 0.9), 0 0 22px 8px rgba(255, 200, 87, 0.45); position: relative; }
-.pin::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(255, 200, 87, 0.7); animation: pulse 2.4s ease-out infinite; }
+  box-shadow: 0 0 6px 2px rgba(255, 140, 66, 0.9), 0 0 22px 8px rgba(255, 140, 66, 0.45); position: relative; }
+.pin::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(255, 140, 66, 0.7); animation: pulse 2.4s ease-out infinite; }
 .pin:hover, .pin[aria-pressed="true"] { transform: scale(1.2); }
 @keyframes pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
 
@@ -114,3 +110,12 @@ footer { text-align: center; color: var(--muted); padding: 24px 16px 40px; font-
   .pin::after { animation: none; opacity: 0.6; transform: scale(1.5); }
   .step { transition: none; }
 }
+
+/* ---------- Topographic textures (made by tools/make_topo.py) ---------- */
+/* Faint contour lines inside text boxes; the alpha is baked into the SVG so text stays readable */
+.home-panel, .step, .map-cards li, .score {
+  background-image: url("../img/topo-lines.svg"); background-size: 600px 600px; }
+/* Contour lines with hachures behind the whole About page */
+body.about-page { position: relative; z-index: 0; }
+body.about-page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../img/topo-hachure.svg") 0 0 / 600px 600px; opacity: 0.16; }
