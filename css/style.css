@@ -46,9 +46,10 @@ h1, h2, h3 { line-height: 1.2; }
 .linklike { background: none; border: 0; padding: 0; margin-top: 10px; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
 .links { margin-top: 16px; font-size: 0.92rem; color: var(--muted); }
 
-/* Glowing pin. The glow is a static halo plus a pulse that stops under reduced motion */
+/* Glowing pin. The glow is a static halo plus a pulse that stops under reduced motion.
+   Don't set position here: MapLibre places pins with position: absolute, and overriding it shifts each pin sideways. */
 .pin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: var(--accent); cursor: pointer; padding: 0;
-  box-shadow: 0 0 6px 2px rgba(255, 140, 66, 0.9), 0 0 22px 8px rgba(255, 140, 66, 0.45); position: relative; }
+  box-shadow: 0 0 6px 2px rgba(255, 140, 66, 0.9), 0 0 22px 8px rgba(255, 140, 66, 0.45); }
 .pin::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(255, 140, 66, 0.7); animation: pulse 2.4s ease-out infinite; }
 .pin:hover, .pin[aria-pressed="true"] { transform: scale(1.2); }
 @keyframes pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }

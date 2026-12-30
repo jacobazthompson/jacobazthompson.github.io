@@ -1,7 +1,7 @@
 // Homepage: one glowing pin per project, fly-to on click, then a card that links to the story.
 window.PORTFOLIO.getStyle().then(function (basemap) {
   const { reducedMotion } = window.PORTFOLIO;
-  const HOME = { center: [-96, 38.5], zoom: 3.2 };
+  let HOME = { center: [-96, 38.5], zoom: 3.2 };
 
   const map = new maplibregl.Map({
     container: "map",
@@ -19,7 +19,19 @@ window.PORTFOLIO.getStyle().then(function (basemap) {
     map.setPadding(wide ? { left: panel.offsetWidth + 16, top: 0, right: 0, bottom: 0 } : { left: 0, top: 0, right: 0, bottom: 0 });
   }
   fitPadding();
-  window.addEventListener("resize", fitPadding);
+
+  // Home view: zoom out as far as needed so every pin is on screen, whatever the window size.
+  let bounds = null;
+  function fitHome() {
+    if (!bounds) return;
+    const view = map.cameraForBounds(bounds, { padding: 50, maxZoom: 3.8 });
+    if (view) HOME = { center: view.center, zoom: view.zoom };
+  }
+  window.addEventListener("resize", () => {
+    fitPadding();
+    fitHome();
+    if (card.hidden) map.jumpTo(HOME);
+  });
 
   const list = document.getElementById("project-list");
   const card = document.getElementById("project-card");
@@ -55,7 +67,8 @@ window.PORTFOLIO.getStyle().then(function (basemap) {
   document.getElementById("card-reset").addEventListener("click", reset);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) reset(); });
 
-  fetch("data/projects.json")
+  // no-cache: check for a newer list on each visit, so new pins show up right away.
+  fetch("data/projects.json", { cache: "no-cache" })
     .then((r) => r.json())
     .then((all) => {
       // Projects marked "draft": true in data/projects.json stay off the map until they're ready.
@@ -86,6 +99,12 @@ window.PORTFOLIO.getStyle().then(function (basemap) {
         list.appendChild(li);
         listButtons[p.id] = b;
       });
+
+      if (projects.length) {
+        bounds = projects.reduce((b, p) => b.extend(p.center), new maplibregl.LngLatBounds());
+        fitHome();
+        map.jumpTo(HOME);
+      }
 
       // Deep link: index.html#dunkin-ny-tn opens that project.
       const fromHash = projects.find((p) => "#" + p.id === location.hash);
