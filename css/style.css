@@ -50,7 +50,7 @@ button, select { font: 600 16px var(--body); min-height: 44px; min-width: 44px; 
 #map { position: absolute; inset: 0; }
 .home-panel { position: absolute; z-index: 5; top: 16px; left: 16px; width: min(380px, calc(100% - 32px)); max-height: calc(100% - 32px);
   overflow: auto; background-color: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
-.home-head { background: var(--accent); color: var(--accentink); padding: 18px 20px; }
+.home-head { background: var(--bg); color: #fff; padding: 18px 20px; border-bottom: 5px solid var(--accent); }
 .home-head h1 { font-size: 40px; }
 .home-head p { margin: 8px 0 0; line-height: 1.4; }
 .home-body { padding: 16px 20px 14px; }
@@ -180,3 +180,13 @@ body.about-page::before { content: ""; position: fixed; inset: 0; z-index: -1; p
 .skills dt:first-child { margin-top: 0; }
 .skills dd { margin: 2px 0 0; max-width: 66ch; }
 @media (max-width: 760px) { .about section { grid-template-columns: minmax(0, 1fr); } }
+
+/* The name: white letters with orange contour lines running through them (img/topo-name.svg) */
+.name { color: #fff; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .name { width: fit-content; padding-bottom: 0.12em; margin-bottom: -0.12em; background: #fff url("../img/topo-name.svg") 0 0 / 300px 300px; -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+@media (forced-colors: active) { .name { background: none; color: CanvasText; } }
+/* White on orange is too faint to read (2.3:1), so the name sits on the dark background with an orange rule */
+.masthead.name-band { background: var(--bg); color: #fff; border-bottom: 5px solid var(--accent); }
+.name-band :focus-visible { outline-color: var(--focus); }

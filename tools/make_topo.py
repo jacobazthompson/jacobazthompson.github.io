@@ -30,13 +30,13 @@ def segments(level):
 
 f = S / N
 levels = np.linspace(Z.min(), Z.max(), 16)[1:-1]
-def svg(color, hachure, opacity=1):
+def svg(color, hachure, opacity=1, widths=(1.4, 0.8)):
     lines, ticks = [], []
     for n, lv in enumerate(levels):
         idx = n % 4 == 0
         segs = segments(lv)
         d = "".join(f"M{a[0]*f:.1f} {a[1]*f:.1f}L{b[0]*f:.1f} {b[1]*f:.1f}" for a, b, i, j in segs)
-        lines.append(f'<path d="{d}" stroke-width="{1.4 if idx else 0.8}"/>')
+        lines.append(f'<path d="{d}" stroke-width="{widths[0] if idx else widths[1]}"/>')
         if hachure and n % 2 == 0:
             for k, (a, b, i, j) in enumerate(segs):
                 if k % 3: continue
@@ -50,3 +50,4 @@ def svg(color, hachure, opacity=1):
 out = sys.argv[1]
 open(out + "/topo-hachure.svg", "w").write(svg("#ff8c42", True))
 open(out + "/topo-lines.svg", "w").write(svg("#8a7a66", False, 0.16))
+open(out + "/topo-name.svg", "w").write(svg("#ff8c42", False, 1, (3, 1.7)))
