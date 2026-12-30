@@ -7,16 +7,26 @@
   <meta name="description" content="Do bodega cats control rats in New York City? A chart and an interactive map of cats, building rat inspections and 311 calls.">
   <link rel="stylesheet" href="../css/style.css?v=20261203">
   <style>
-    .cats { max-width: 1400px; margin: 0 auto; padding: 0 16px; --line: var(--panel-border); --ink: var(--text); --mute: var(--muted); --land: #1d2329; --water: #0b0d10; --road: #343d47; --awn: #ffcb1f; --red: #ef3524; --grey: #8f979f; --blue: #7cc4ff; }
+    .cats { --line: var(--panel-border); --ink: var(--text); --mute: var(--muted); --land: #1d2329; --water: #0b0d10; --road: #343d47; --awn: #ffcb1f; --red: #ef3524; --grey: #8f979f; --blue: #7cc4ff; }
     .cats *, #st * { min-width: 0; }
     .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
-    .duo.main { margin-top: 28px; }
-    .cats h2 { font-size: 1.3rem; margin: 0 0 8px; } .cats h3 { margin: 0 0 6px; }
+    .duo.main { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); }
+    .story-header { max-width: 1400px; padding: 24px 16px 36px; }
+    .story-header h1 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); max-width: 46ch; margin: 18px 0 16px; text-wrap: balance; }
+    .story-header .lede { font-size: 1.15rem; line-height: 1.6; color: var(--text); max-width: 64ch; }
+    .story-header .lede strong { color: #ffcb1f; }
+    .stripe { background: #ffcb1f; color: #14181d; padding: 14px 0; margin: 0 0 32px; }
+    .stripe h2 { max-width: 1400px; margin: 0 auto; padding: 0 16px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+    .sec { max-width: 1400px; margin: 0 auto; padding: 0 16px 64px; }
+    .sec h3 { font-size: 1.15rem; margin: 0 0 8px; } .sec p, .sec li { max-width: 72ch; }
+    .sec table { width: 100%; border-collapse: collapse; font-size: 0.92rem; } .sec th, .sec td { text-align: left; padding: 10px 20px 10px 0; border-bottom: 1px solid var(--panel-border); vertical-align: top; } .sec th { color: var(--muted); }
+    .sec ol, .sec ul { margin: 0; padding-left: 1.6em; } .sec li { margin: 0 0 10px; }
+    .sec .duo + .duo, .table-scroll + .duo { margin-top: 36px; }
     .note { font-size: 0.85rem; color: var(--muted); margin: 0 0 12px; }
     .rel { position: relative; }
-    #ch { width: 100%; height: 460px; display: block; }
-    #ch text { font: 500 14px var(--font); fill: var(--muted); } #ch .tk { fill: var(--text); } #ch .k { font-weight: 700; fill: var(--text); }
-    #catmap { position: relative; height: 560px; background: var(--water); border: 1px solid var(--panel-border); border-radius: var(--radius); overflow: hidden; }
+    #ch { width: 100%; height: 370px; display: block; }
+    #ch text { font: 500 13px var(--font); fill: var(--muted); } #ch .tk { fill: var(--text); } #ch .k { font-weight: 700; fill: var(--text); }
+    #catmap { position: relative; height: 700px; background: var(--water); border: 1px solid var(--panel-border); border-radius: var(--radius); overflow: hidden; }
     #cv { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } #cv:active { cursor: grabbing; } #cv:focus-visible { outline-offset: -3px; }
     .go { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: end; }
     .go button, .go select { font: 600 0.9rem var(--font); min-height: 44px; min-width: 44px; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--panel); color: var(--text); cursor: pointer; padding: 0 12px; }
@@ -31,29 +41,31 @@
     .dots i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--text); margin-right: 7px; vertical-align: -2px; }
     .ramp5, .lab { display: grid; grid-template-columns: repeat(5, 1fr); } .ramp5 { height: 12px; margin-top: 4px; background: var(--land); } .ramp5 i { opacity: 0.8; }
     .lab { font-size: 0.8rem; text-align: center; margin-top: 3px; }
-    .whole { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 20px 24px; margin-top: 40px; }
-    .whole .duo { margin-top: 16px; } .whole p:last-child { margin-bottom: 0; }
-    .st { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 4px 28px; padding: 16px 0; border-top: 1px solid var(--panel-border); } .st p { margin: 0; } .st p:last-child { grid-column: 2; } .st .note { margin: 0; }
-    @media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 600px) { .key, .st { grid-template-columns: minmax(0, 1fr); } .st p:last-child { grid-column: 1; } }
+    .st { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr); gap: 4px clamp(24px, 3vw, 48px); padding: 18px 0; border-top: 1px solid var(--panel-border); } .st:first-child { border-top: 0; padding-top: 0; } .st p, .st .note { margin: 0; }
+    @media (max-width: 900px) { .duo, .duo.main, .st { grid-template-columns: minmax(0, 1fr); } #catmap { height: 560px; } }
+    @media (min-width: 1100px) { .key { grid-template-columns: repeat(2, max-content); gap: 0 40px; } }
+    @media (max-width: 600px) { .key { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body style="color-scheme: dark">
   <a class="skip-link" href="#process">Skip to data sources, method and limits</a>
 
-  <header class="story-header" style="max-width: 1400px">
+  <header class="story-header">
     <a class="back" href="../index.html#bodega-cats">← Back to the map</a>
     <h1>I wanted to see if cats are an effective biological control against rats: Here’s what I found.</h1>
-    <p class="lede">Not for rats, as far as inspectors can see. Bodegas with a cat had signs of rats as often as similar bodegas without one. But signs of mice turned up about a third less often.</p>
+    <p class="lede"><strong>Not for rats, as far as inspectors can see.</strong> Bodegas with a cat had signs of rats as often as similar bodegas without one. But signs of <strong>mice turned up about a third less often</strong>.</p>
   </header>
 
   <main>
-    <div class="cats">
-<div class="duo main">
-<div><h2>Bodegas with a cat had fewer mice, but just as many rats</h2><p class="note">State food inspections, bodegas only. The thin lines are the 95% range.</p>
+    <section aria-labelledby="h-found">
+      <div class="stripe"><h2 id="h-found">The results</h2></div>
+      <div class="sec cats"><div class="duo main">
+<div><h3>Bodegas with a cat had fewer mice, but just as many rats</h3><p class="note">State food inspections, bodegas only. The thin lines are the 95% range.</p>
 <div class="rel"><svg id="ch" role="img" aria-label="Column chart. Signs of mice were found in 15% of inspections of bodegas with a cat and 24% without. Signs of rats were found in 7% of both."></svg><div id="ctip"></div></div>
-<p>The “no cat” columns are adjusted to bodegas of the same size, in the same borough, with the same number of other problems. “Cat” means the inspector wrote one down.</p></div>
-<div><h2>Which cat bodegas passed their rat inspection</h2><p class="note">Hover or tap a cat to see the rat and mouse calls near it.</p>
+<p>The “no cat” columns are adjusted to bodegas of the same size, in the same borough, with the same number of other problems. “Cat” means the inspector wrote one down.</p>
+<h3 style="margin-top:32px">How to read the map</h3>
+<p>The colors show the building’s latest city rat inspection, which covers the whole property, not just the shop. Don’t judge the cats by color alone: the city chooses which buildings to inspect, and state inspectors mostly write down a cat when a shop already has violations.</p></div>
+<div><h3>Which cat bodegas passed their rat inspection</h3><p class="note">Hover or tap a cat to see the rat and mouse calls near it.</p>
 <div class="key"><div class="dots"><span><i id="d0"></i>Passed for rats</span><span><i id="d1"></i>Failed for rats</span><span><i id="d2"></i>Not inspected</span></div>
 <label for="lc"><input type="checkbox" id="lc" checked><svg width="22" height="20" viewBox="-11 -12 22 22" aria-hidden="true"><path d="M-8,-10L-2.2,-6.4H2.2L8,-10C10,1 7,7.6 0,7.6C-7,7.6-10,1-8,-10Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Cats on Catmaps (133)</label><label for="li"><input type="checkbox" id="li"><b class="q">?</b>Cats noted by inspectors (610)</label>
 <label for="ln"><input type="checkbox" id="ln"><b class="o"></b>Bodegas with no cats (4,135)</label><label for="vc"><input type="checkbox" id="vc">Rat movement (311 calls)</label>
@@ -61,22 +73,27 @@
 <div id="catmap"><canvas id="cv" tabindex="0" role="img" aria-label="Map of New York City bodegas, with cats colored yellow if the building passed its latest city rat inspection and red if it failed. Use plus, minus and arrow keys to move."></canvas>
 <div class="go"><select id="place" aria-label="Jump to a place"></select><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
 <div id="tip"></div><div id="load" role="status">Loading the map…</div></div>
-<p style="margin-top:12px">The colors show the building’s latest city rat inspection, which covers the whole property, not just the shop. Don’t judge the cats by color alone: the city chooses which buildings to inspect, and state inspectors mostly write down a cat when a shop already has violations.</p>
-</div>
-</div>
 
-<section class="whole"><h2>This doesn’t tell the whole story</h2>
-<div class="duo"><div>
+</div>
+      </div></div>
+    </section>
+
+    <section aria-labelledby="h-whole">
+      <div class="stripe"><h2 id="h-whole">This doesn’t tell the whole story</h2></div>
+      <div class="sec"><div class="duo"><div>
 <h3>A cat may be holding rats back</h3><p>Some delis have rats around all the time. A cat there could be keeping a bad problem from getting worse, and the deli would still show signs of rats when an inspector visits. Nobody can see how many rats there would be without the cat.</p>
 <p>There’s one hint. Bodegas with a cat at one inspection had signs of rodents at the next one 9% of the time, against 12% expected without a cat. That counts mice and rats together.</p></div>
-<div><h3>A cat does things a trap can’t</h3><p>A trap waits in one spot until something steps on it. A cat moves around the shop, and rodents may hide or stay away just because it’s there.</p><p>That could make cats more versatile, but I didn’t test it, and the one study below that compared them found daily trapping worked better.</p></div></div></div></section>
-    </div>
+<div><h3>A cat does things a trap can’t</h3><p>A trap waits in one spot until something steps on it. A cat moves around the shop, and rodents may hide or stay away just because it’s there.</p><p>That could make cats more versatile, but I didn’t test it, and the one study below that compared them found daily trapping worked better.</p></div></div></div></div>
+    </section>
 
-    <section class="process" id="process" aria-labelledby="studies-title">
-      <h2 id="studies-title">What other studies found</h2>
-      <div id="st"></div>
+    <section aria-labelledby="h-studies">
+      <div class="stripe"><h2 id="h-studies">What other studies found</h2></div>
+      <div class="sec" id="st"></div>
+    </section>
 
-      <h2>Process</h2>
+    <section id="process" aria-labelledby="h-process">
+      <div class="stripe"><h2 id="h-process">Process</h2></div>
+      <div class="sec">
       <h3>Data sources</h3>
       <div class="table-scroll">
         <table>
@@ -91,6 +108,7 @@
         </table>
       </div>
 
+      <div class="duo"><div>
       <h3>Method</h3>
       <ol>
         <li>Picked out bodegas by store name and size, since the state’s list doesn’t mark them. All 133 Catmaps cats count as bodega cats, though some live in other kinds of shop.</li>
@@ -100,6 +118,7 @@
         <li>Counted 311 rat and mouse sightings within 250 feet of each spot, and rat sightings in each hexagon.</li>
       </ol>
 
+      </div><div>
       <h3>Limits</h3>
       <ul>
         <li>This is a pattern, not proof. Owners who get a cat may also set more traps, and nobody recorded when each cat arrived.</li>
@@ -109,8 +128,10 @@
         <li>311 calls show where people report rats, not how many live there, and not rats being tracked. The hexagons count calls from anywhere, not just bodegas.</li>
       </ul>
 
-      <h3>Accessibility</h3>
+      </div></div>
+      <h3 style="margin-top: 36px">Accessibility</h3>
       <p>Hovering over or tapping any spot spells out its result, so color is never the only way to read it. The map moves with the plus, minus and arrow keys, and jumps instead of gliding when your system asks for reduced motion.</p>
+      </div>
     </section>
   </main>
 
@@ -125,12 +146,12 @@
     const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
     // ---- charts
     const RT=[['Mice',15,12.5,18.6,24,21.6,27.1],['Rats',7,4.5,8.4,7,5.7,8.9]];
-    const ch=$('ch'),ct=$('ctip');function chart(){const w=ch.clientWidth,hh=460,l=66,r=10,t0=14,bt=100,sw=(w-l-r)/2,bw=Math.min(84,sw*.36),y=v=>t0+(30-v)/30*(hh-t0-bt);let o='';
+    const ch=$('ch'),ct=$('ctip');function chart(){const w=ch.clientWidth,hh=370,l=62,r=10,t0=14,bt=88,sw=(w-l-r)/2,bw=Math.min(84,sw*.36),y=v=>t0+(30-v)/30*(hh-t0-bt);let o='';
      for(const v of[0,10,20,30])o+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+5}" text-anchor="end" class="tk">${v}%</text>`;
      RT.forEach((d,i)=>{const c=l+sw*(i+.5);[[c-bw-3,d[1],d[2],d[3],'var(--awn)','Cat'],[c+3,d[4],d[5],d[6],'var(--grey)','No cat']].forEach(([x,v,a,b,f,n])=>{const m=x+bw/2;
-      o+=`<path d="M${x},${y(0)}V${y(v)+4}q0,-4 4,-4H${x+bw-4}q4,0 4,4V${y(0)}Z" fill="${f}"/><path d="M${m},${y(a)}V${y(b)}M${m-6},${y(a)}h12M${m-6},${y(b)}h12" stroke="var(--ink)" stroke-width="1.5" fill="none"/><text x="${m}" y="${y(b)-9}" text-anchor="middle" class="k" style="font-size:20px">${v}%</text><text x="${m}" y="${hh-78}" text-anchor="middle" class="tk">${n}</text><rect data-t="${d[0]}, ${n.toLowerCase()}: ${v}%<br>95% range: ${a}% to ${b}%" data-x="${m}" x="${x}" y="0" width="${bw}" height="${y(0)}" fill="transparent"/>`});
-      o+=`<text x="${c}" y="${hh-52}" text-anchor="middle" class="k">${d[0]}</text>`});
-     o+=`<path d="M${l},${t0}V${y(0)}H${w-r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text class="k" x="${l+(w-l-r)/2}" y="${hh-14}" text-anchor="middle">What inspectors found signs of</text><text class="k" transform="translate(16,${(t0+y(0))/2}) rotate(-90)" text-anchor="middle">Bodega inspections that found it (%)</text>`;ch.innerHTML=o;
+      o+=`<path d="M${x},${y(0)}V${y(v)+4}q0,-4 4,-4H${x+bw-4}q4,0 4,4V${y(0)}Z" fill="${f}"/><path d="M${m},${y(a)}V${y(b)}M${m-6},${y(a)}h12M${m-6},${y(b)}h12" stroke="var(--ink)" stroke-width="1.5" fill="none"/><text x="${m}" y="${y(b)-9}" text-anchor="middle" class="k" style="font-size:18px">${v}%</text><text x="${m}" y="${hh-68}" text-anchor="middle" class="tk">${n}</text><rect data-t="${d[0]}, ${n.toLowerCase()}: ${v}%<br>95% range: ${a}% to ${b}%" data-x="${m}" x="${x}" y="0" width="${bw}" height="${y(0)}" fill="transparent"/>`});
+      o+=`<text x="${c}" y="${hh-46}" text-anchor="middle" class="k">${d[0]}</text>`});
+     o+=`<path d="M${l},${t0}V${y(0)}H${w-r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text class="k" x="${l+(w-l-r)/2}" y="${hh-10}" text-anchor="middle">What inspectors found signs of</text><text class="k" transform="translate(16,${(t0+y(0))/2}) rotate(-90)" text-anchor="middle">Bodega inspections that found it (%)</text>`;ch.innerHTML=o;
      ch.querySelectorAll('rect').forEach(e=>{e.onpointermove=e.onclick=()=>{ct.innerHTML=e.dataset.t;ct.style.display='block';ct.style.left=Math.max(0,Math.min(w-230,e.dataset.x-115))+'px';ct.style.top=y(6)+'px'}});ch.onpointerleave=()=>ct.style.display='none'}
     $('st').innerHTML=[
     ['Cats can hold a cleared area','Farms, 1953','Elton found that enough cats could keep farm buildings free of rats, but only after the rats had been cleared out by other means. This comes from a 2026 review that describes the study.','https://www.mdpi.com/2076-2615/16/3/417','Calver and others, 2026'],
