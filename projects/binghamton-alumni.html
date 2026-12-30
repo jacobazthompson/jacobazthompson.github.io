@@ -6,178 +6,198 @@
   <title>Where are Binghamton alumni? · Jacob Thompson GIS Portfolio</title>
   <meta name="description" content="An interactive map of where Binghamton University alumni live across the US, from Alumni Center data (2024).">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="../css/style.css?v=20261203">
-  <style>
-    .figure { margin: 24px 0 0; }
-    .figure img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--panel-border); }
-    .figure figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
-  </style>
+  <link rel="stylesheet" href="../css/style.css?v=20261230b">
 </head>
 <body>
   <a class="skip-link" href="#process">Skip to the original map, data sources and limits</a>
 
-  <header class="story-header">
+  <header class="band masthead"><div class="in">
     <a class="back" href="../index.html#binghamton-alumni">← Back to the map</a>
     <h1>Where are Binghamton alumni?</h1>
-    <p class="lede">About 140,000 Binghamton University alumni live in the continental US. Most never moved far: four in five are in the Northeast, and more than a third are in New York City and Long Island alone.</p>
-  </header>
+    <p>About 140,000 Binghamton University alumni live in the continental US. Most never moved far: four in five are in the Northeast, and more than a third are in New York City and Long Island alone.</p>
+  </div></header>
 
   <main>
-    <div class="scrolly">
-      <div class="map-wrap">
-        <div id="story-map" role="region" aria-label="Interactive map of Binghamton University alumni across the US, shown as relative density in cells about 70 km across, with six regional boxes and city counts. The text steps describe what it shows."></div>
-        <details class="map-ui" id="map-ui" open>
-          <summary class="map-box">Legend and layers</summary>
-          <div class="map-box" id="legend"></div>
-          <fieldset class="map-box" id="layer-toggles">
-            <legend><h3>Layers</h3></legend>
-          </fieldset>
-        </details>
-        <p class="visually-hidden" aria-live="polite" id="map-status"></p>
-      </div>
+    <section class="band"><div class="in duo">
+        <div class="chart-col" data-center="-96,38.5" data-zoom="3.4" data-layers="density,cities,campus">
+          <h2>Four in five alumni live in the Northeast</h2>
+          <p class="note">Alumni in each of the map's six regions, 2024.</p>
+          <div>
+            <div class="bar"><div><span>Northeast</span><b>116,465</b></div><div class="track"><i class="main" style="width:100.0%"></i></div></div>
+            <div class="bar"><div><span>Southeast</span><b>10,982</b></div><div class="track"><i style="width:9.4%"></i></div></div>
+            <div class="bar"><div><span>Southwest</span><b>6,128</b></div><div class="track"><i style="width:5.3%"></i></div></div>
+            <div class="bar"><div><span>Central North</span><b>2,571</b></div><div class="track"><i style="width:2.2%"></i></div></div>
+            <div class="bar"><div><span>Central South</span><b>2,081</b></div><div class="track"><i style="width:1.8%"></i></div></div>
+            <div class="bar"><div><span>Northwest</span><b>1,482</b></div><div class="track"><i style="width:1.3%"></i></div></div>
+          </div>
+          <p>The six regions hold 139,709 of the 143,632 alumni in the continental US. The other 3,923 live outside them.</p>
+        </div>
+        <div class="map-col">
+          <div class="map-head">
+            <h2>Where Binghamton alumni live</h2>
+            <p class="note">Hover or tap a cell, city or region for its numbers.</p>
+            <div class="key" id="key" role="group" aria-label="Map key and layers"></div>
+          </div>
+          <div class="map-box">
+            <div id="story-map" role="region" aria-label="Interactive map of Binghamton University alumni across the US, shown as relative density in cells about 70 km across, with six regional boxes and city counts. The text steps describe what it shows."></div>
+            <div class="go">
+              <select id="place" aria-label="Jump to a place"></select>
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            </div>
+            <div id="tip"></div>
+            <p id="load" role="status">Loading the map…</p>
+          </div>
+          <p class="note map-foot">Cells are about 70 km across. No individual alumni are shown.</p>
+          <p class="visually-hidden" aria-live="polite" id="map-status"></p>
+        </div>
+        <div class="steps">
+          <section class="step" data-center="-75.97,42.09" data-zoom="6.2" data-layers="campus">
+            <h2>It starts in Binghamton</h2>
+            <p>Binghamton University sits in New York's Southern Tier, about 3 hours from New York City. Where do its graduates end up?</p>
+          </section>
 
-      <div class="steps">
-        <section class="step" data-center="-75.97,42.09" data-zoom="6.2" data-layers="campus">
-          <h2>It starts in Binghamton</h2>
-          <p>Binghamton University sits in New York's Southern Tier, about 3 hours from New York City. Where do its graduates end up?</p>
-        </section>
+          <section class="step" data-center="-96,38.5" data-zoom="3.4" data-layers="density,campus">
+            <h2>Alumni across the country</h2>
+            <p>Each cell is about 70 km across, coarse enough that no individual can be located. Stronger green means more alumni. Gaps mean no alumni on record there.</p>
+          </section>
 
-        <section class="step" data-center="-96,38.5" data-zoom="3.4" data-layers="density,campus">
-          <h2>Alumni across the country</h2>
-          <p>Each cell is about 70 km across, coarse enough that no individual can be located. Brighter cells hold more alumni. Gaps mean no alumni on record there.</p>
-        </section>
+          <section class="step" data-center="-76.5,41.5" data-zoom="5" data-layers="density,regions,region-lines,cities,campus">
+            <h2>The Northeast holds four in five</h2>
+            <p>The Northeast box counts 116,465 alumni, about 81% of the national total. New York City and Long Island alone account for 52,122.</p>
+            <p>Upstate cities follow: Albany (4,026), Buffalo (2,539) and Syracuse (2,532), along with D.C. (3,392). Circle size shows each city's count. Click a circle or a box for its numbers.</p>
+          </section>
 
-        <section class="step" data-center="-76.5,41.5" data-zoom="5" data-layers="density,regions,region-lines,cities,campus">
-          <h2>The Northeast holds four in five</h2>
-          <p>The Northeast box counts 116,465 alumni, about 81% of the national total. New York City and Long Island alone account for 52,122.</p>
-          <p>Upstate cities follow: Albany (4,026), Buffalo (2,539) and Syracuse (2,532), along with D.C. (3,392). Circle size shows each city's count. Click a circle or a box for its numbers.</p>
-        </section>
+          <section class="step" data-center="-90,33" data-zoom="4.3" data-layers="density,regions,region-lines,cities">
+            <h2>A distant second: the Southeast</h2>
+            <p>The Southeast is second, with 10,982 alumni, led by Atlanta (1,178), Charlotte (833) and Florida's big metros. That's less than a tenth of the Northeast.</p>
+          </section>
 
-        <section class="step" data-center="-90,33" data-zoom="4.3" data-layers="density,regions,region-lines,cities">
-          <h2>A distant second: the Southeast</h2>
-          <p>The Southeast is second, with 10,982 alumni, led by Atlanta (1,178), Charlotte (833) and Florida's big metros. That's less than a tenth of the Northeast.</p>
-        </section>
+          <section class="step" data-center="-110,40" data-zoom="3.9" data-layers="density,regions,region-lines,cities">
+            <h2>West and center: small clusters around big cities</h2>
+            <p>The Southwest (6,128) clusters in the Bay Area (2,060) and Los Angeles (1,851). Central North (2,571), Central South (2,081) and the Northwest (1,482) each hold under 2% of alumni, mostly around Denver, Dallas and Seattle.</p>
+          </section>
 
-        <section class="step" data-center="-110,40" data-zoom="3.9" data-layers="density,regions,region-lines,cities">
-          <h2>West and center: small clusters around big cities</h2>
-          <p>The Southwest (6,128) clusters in the Bay Area (2,060) and Los Angeles (1,851). Central North (2,571), Central South (2,081) and the Northwest (1,482) each hold under 2% of alumni, mostly around Denver, Dallas and Seattle.</p>
-        </section>
+          <section class="step" data-center="-96,38.5" data-zoom="3.5" data-layers="density,regions,region-lines,cities,campus">
+            <h2>Your turn</h2>
+            <p>Pan and zoom the map (Ctrl or ⌘ with the scroll wheel, or two fingers), turn layers on and off, and click regions, cities and cells. The original static map and the notes on method follow below.</p>
+          </section>
+        </div>
+    </div></section>
 
-        <section class="step" data-center="-96,38.5" data-zoom="3.5" data-layers="density,regions,region-lines,cities,campus">
-          <h2>Your turn</h2>
-          <p>Pan and zoom the map (Ctrl or ⌘ with the scroll wheel, or two fingers), turn layers on and off, and click regions, cities and cells. The original static map and the notes on method follow below.</p>
-        </section>
-      </div>
-    </div>
-
-    <section class="process" id="process" aria-labelledby="process-title">
+    <section class="band tint process" id="process" aria-labelledby="process-title"><div class="in">
       <h2 id="process-title">Process</h2>
 
-      <h3>The original map</h3>
-      <p>This story is built from my GEOG 360 final project. Here is the original static map.</p>
-      <figure class="figure">
-        <img src="../img/binghamton-alumni-original.jpg" width="2000" height="1294" loading="lazy"
-             alt="Original static map titled Where are Binghamton Alumni, showing alumni density across the continental US in green grid cells, six labeled regional boxes with city counts, a ranked list of regional totals, and a legend with classes from no students to more than 1,500.">
-        <figcaption>Original map by Jacob A. Thompson. Data: Binghamton University Alumni Center (2024).</figcaption>
-      </figure>
-
-      <h3>Data sources</h3>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th scope="col">Dataset</th><th scope="col">Provider</th><th scope="col">Used for</th></tr></thead>
-          <tbody>
-            <tr><td>Alumni locations, aggregated</td><td>Binghamton University Alumni Center (2024)</td><td>Density grid, regional and city counts</td></tr>
-          </tbody>
-        </table>
+      <div class="block">
+        <h3>The original map</h3>
+        <p>This story is built from my GEOG 360 final project. Here is the original static map.</p>
+        <figure class="figure">
+          <img src="../img/binghamton-alumni-original.jpg" width="2000" height="1294" loading="lazy"
+               alt="Original static map titled Where are Binghamton Alumni, showing alumni density across the continental US in green grid cells, six labeled regional boxes with city counts, a ranked list of regional totals, and a legend with classes from no students to more than 1,500.">
+          <figcaption>Original map by Jacob A. Thompson. Data: Binghamton University Alumni Center (2024).</figcaption>
+        </figure>
       </div>
-
-      <h3>Method</h3>
-      <ol>
-        <li>Aggregated alumni records to a grid of cells about 0.7° across (roughly 70 km), so no individual can be located.</li>
-        <li>Summed alumni inside six regional boxes and for the largest metro areas in each.</li>
-        <li>For this web version, kept the grid as a live layer and added the regions and city counts as clickable features.</li>
-      </ol>
-
-      <h3>Validation</h3>
-      <ul>
-        <li>The six regional totals sum to 139,709, about 97% of the 143,632 alumni in the continental US. The remaining 3,923 live outside the six boxes.</li>
-        <li>The original figure lists the Northeast as both 116,465 (map label) and 166,465 (ranked list), and the Southeast as both 10,982 and 10,932. This version uses the map labels. 166,465 would exceed the national total, so it must be a typo.</li>
-      </ul>
-
-      <h3>Limits</h3>
-      <ul>
-        <li>The live grid shows relative density. The exported raster stores scaled values rather than head counts, so its five classes are relative (very low to very high) rather than the original figure's 1–100 to over 1,500.</li>
-        <li>Regional boxes were redrawn by hand from the original figure and are approximate.</li>
-        <li>Alumni Center records depend on graduates keeping their addresses up to date, so recent moves may be missing.</li>
-        <li>Alumni in Alaska, Hawaii and abroad are outside the regional counts.</li>
-      </ul>
-
-      <h3>Accessibility</h3>
-      <p>Density uses a single-hue green ramp whose lightness rises with density, so it reads without telling colors apart. Every class reaches at least 3:1 contrast with the basemap, and the counts are also given as text in the story and in the popups.</p>
-    </section>
+      <div class="block">
+        <h3>Data sources</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Dataset</th><th scope="col">Provider</th><th scope="col">Used for</th></tr></thead>
+            <tbody>
+              <tr><td>Alumni locations, aggregated</td><td>Binghamton University Alumni Center (2024)</td><td>Density grid, regional and city counts</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cols">
+      <div>
+        <h3>Method</h3>
+        <ol>
+          <li>Aggregated alumni records to a grid of cells about 0.7° across (roughly 70 km), so no individual can be located.</li>
+          <li>Summed alumni inside six regional boxes and for the largest metro areas in each.</li>
+          <li>For this web version, kept the grid as a live layer and added the regions and city counts as clickable features.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Validation</h3>
+        <ul>
+          <li>The six regional totals sum to 139,709, about 97% of the 143,632 alumni in the continental US. The remaining 3,923 live outside the six boxes.</li>
+          <li>The original figure lists the Northeast as both 116,465 (map label) and 166,465 (ranked list), and the Southeast as both 10,982 and 10,932. This version uses the map labels. 166,465 would exceed the national total, so it must be a typo.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Limits</h3>
+        <ul>
+          <li>The live grid shows relative density. The exported raster stores scaled values rather than head counts, so its five classes are relative (very low to very high) rather than the original figure's 1–100 to over 1,500.</li>
+          <li>Regional boxes were redrawn by hand from the original figure and are approximate.</li>
+          <li>Alumni Center records depend on graduates keeping their addresses up to date, so recent moves may be missing.</li>
+          <li>Alumni in Alaska, Hawaii and abroad are outside the regional counts.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Accessibility</h3>
+        <p>Density uses a single-hue green ramp that stands out more from the background as density rises, so it reads without telling colors apart. Every class reaches at least 3:1 contrast with the basemap, and the counts are also given as text in the story and when you hover or tap.</p>
+      </div>
+      </div>
+    </div></section>
   </main>
 
-  <footer>
+  <footer class="band"><div class="in"><p>
     Data: Binghamton University Alumni Center (2024) · Basemap © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ·
     <a href="../index.html">Back to all projects</a>
-  </footer>
+  </p></div></footer>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="../js/config.js?v=20261203"></script>
+  <script src="../js/config.js?v=20261230b"></script>
   <script>
-    // Colors are checked in tools/check_contrast.py. Brighter = more alumni.
-    const GREEN = ["#3f8a6e", "#56a585", "#7cc4a2", "#acdfc4", "#e3f6ea"];
+    // Colors come from js/config.js (c), and are checked in tools/check_contrast.py. Stronger green = more alumni.
     const CLASS_NAMES = ["", "Very low", "Low", "Medium", "High", "Very high"];
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const n = (v) => Number(v).toLocaleString("en-US");
     const TOTAL = 143632;
     const kind = (k) => ["==", ["get", "kind"], k];
-    window.STORY = {
+    window.STORY = (c) => ({
       data: "../data/binghamton-alumni.geojson",
+      places: [
+        { label: "Whole country", center: [-96, 38.5], zoom: 3.4 },
+        { label: "Northeast", center: [-76.5, 41.5], zoom: 5 },
+        { label: "New York City", center: [-73.9, 40.8], zoom: 7.5 },
+        { label: "Southeast", center: [-83, 32], zoom: 4.8 },
+        { label: "West Coast", center: [-119, 38], zoom: 4.8 },
+        { label: "Binghamton", center: [-75.97, 42.09], zoom: 7 },
+      ],
+      ramp: { title: "Alumni density (relative)", steps: c.green.map((color, i) => ({ color, label: CLASS_NAMES[i + 1] })) },
       layers: [
-        { id: "density", label: "Alumni density", popup: true, layer: {
+        { id: "density", label: "Alumni density", tip: true, symbol: { type: "ramp", colors: c.green }, layer: {
           type: "fill", filter: kind("cell"),
           paint: {
-            "fill-color": ["match", ["get", "density_class"], 1, GREEN[0], 2, GREEN[1], 3, GREEN[2], 4, GREEN[3], GREEN[4]],
-            "fill-opacity": 0.85,
+            "fill-color": ["match", ["get", "density_class"], 1, c.green[0], 2, c.green[1], 3, c.green[2], 4, c.green[3], c.green[4]],
+            "fill-opacity": 0.9,
           } } },
-        { id: "regions", label: "Regional boxes", popup: true, layer: {
+        { id: "regions", label: "Regions", tip: true, symbol: { type: "fill", color: c.land, stroke: c.mute }, layer: {
           type: "fill", filter: kind("region"),
-          paint: { "fill-color": "#ffffff", "fill-opacity": 0.06 } } },
-        { id: "region-lines", label: "Regional box outlines", layer: {
+          paint: { "fill-color": c.ink, "fill-opacity": 0.06 } } },
+        { id: "region-lines", label: "Region outlines", symbol: { type: "box", color: c.ink, dash: "6 4" }, layer: {
           type: "line", filter: kind("region"),
-          paint: { "line-color": "#ffffff", "line-width": 2, "line-dasharray": [3, 2] } } },
-        { id: "cities", label: "City counts", popup: true, layer: {
+          paint: { "line-color": c.ink, "line-width": 2, "line-dasharray": [3, 2] } } },
+        { id: "cities", label: "Cities (size = alumni)", tip: true, symbol: { type: "dot", color: c.accent, stroke: "#1b1613" }, layer: {
           type: "circle", filter: kind("city"),
           paint: {
-            "circle-radius": ["interpolate", ["linear"], ["sqrt", ["get", "alumni"]], 10, 4, 70, 12, 230, 30],
-            "circle-color": "#ffc857", "circle-opacity": 0.85,
-            "circle-stroke-color": "#0e0e0e", "circle-stroke-width": 1.5,
+            "circle-radius": ["interpolate", ["linear"], ["sqrt", ["get", "alumni"]], 10, 4, 70, 10, 230, 24],
+            "circle-color": c.accent, "circle-opacity": 0.92,
+            "circle-stroke-color": "#1b1613", "circle-stroke-width": 1.6,
           } } },
-        { id: "campus", label: "Binghamton University", popup: true, layer: {
+        { id: "campus", label: "Binghamton University", tip: true, symbol: { type: "dot", color: "#ffffff", stroke: "#c3261b", width: 3 }, layer: {
           type: "circle", filter: kind("campus"),
-          paint: { "circle-radius": 7, "circle-color": "#ffffff", "circle-stroke-color": "#ffc857", "circle-stroke-width": 3 } } },
+          paint: { "circle-radius": 6, "circle-color": "#ffffff", "circle-stroke-color": "#c3261b", "circle-stroke-width": 3 } } },
       ],
-      legend: {
-        title: "Alumni density (relative)",
-        items: [
-          { color: GREEN[0], label: "Very low" },
-          { color: GREEN[1], label: "Low" },
-          { color: GREEN[2], label: "Medium" },
-          { color: GREEN[3], label: "High" },
-          { color: GREEN[4], label: "Very high" },
-          { color: "#ffc857", label: "City (size = alumni count)", round: true },
-        ],
-        note: "Cells are about 70 km across. No individual alumni are shown.",
+      tip: (p) => {
+        if (p.kind === "city") return `<b>${esc(p.name)}</b><br>${n(p.alumni)} alumni`;
+        if (p.kind === "region") return `<b>${esc(p.name)}</b><br>${n(p.total)} alumni, rank ${esc(p.rank)} of 6<br>${(100 * p.total / TOTAL).toFixed(1)}% of the US total`;
+        if (p.kind === "campus") return `<b>${esc(p.name)}</b>`;
+        return `<b>${CLASS_NAMES[Number(p.density_class)]} alumni density</b><br>Cell about 70 km across`;
       },
-      popup: (p) => {
-        if (p.kind === "city") return `<strong>${esc(p.name)}</strong><br>${n(p.alumni)} alumni`;
-        if (p.kind === "region") return `<strong>${esc(p.name)} (${esc(p.code)})</strong><br>${n(p.total)} alumni, rank ${esc(p.rank)} of 6<br>${(100 * p.total / TOTAL).toFixed(1)}% of the US total`;
-        if (p.kind === "campus") return `<strong>${esc(p.name)}</strong>`;
-        return `<strong>${CLASS_NAMES[Number(p.density_class)]} alumni density</strong><br>Cell about 70 km across`;
-      },
-    };
+    });
   </script>
-  <script src="../js/story.js?v=20261203"></script>
+  <script src="../js/story.js?v=20261230b"></script>
 </body>
 </html>

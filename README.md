@@ -63,10 +63,12 @@ projects/bodega-cats.html      Chart and map page: bodega cats and rodents (its 
 data/projects.json             The list of pins: title, place, center, zoom, summary, url
 data/*.geojson                 Map data for each story
 data/bodega-cats/*.json        Map data for the bodega cats page (EPSG:2263, offset by 913000,120000, in 10 ft units)
-css/style.css                  All styles
-js/config.js                   Basemap URL, reduced motion check, fallback basemap
+css/style.css                  Styles for every page except bodega cats
+css/bodega-cats.css            Styles for the bodega cats page
+fonts/                         Barlow and Barlow Condensed (SIL Open Font License)
+js/config.js                   Map colors, basemap, reduced motion check
 js/home.js                     Homepage pins, fly-to and project card
-js/story.js                    Scrollytelling engine shared by every story page
+js/story.js                    Chart, map key and scrollytelling engine shared by every story page
 tools/export_for_web.py        Converts an analysis layer (GeoPackage, shapefile, geodatabase) to small web GeoJSON
 tools/check_contrast.py        Checks map colors against the basemap (WCAG 1.4.11)
 .nojekyll                      Tells GitHub Pages to serve files as they are
@@ -96,19 +98,19 @@ All links are relative, so the site works in a subfolder like this without chang
 1. Add an entry to `data/projects.json` (the pin). Add `"draft": true` to keep it off the live map while you work on it; preview drafts with `index.html?drafts`.
 2. Export your result into `data/` with `python tools/export_for_web.py <your file> data/<name>.geojson --layer <layer> --keep <fields>`. It reprojects to WGS84, simplifies and rounds so the file stays small. Over about 5 MB, consider PMTiles instead.
 3. Copy one of the pages in `projects/` and edit:
-   - each `<section class="step">`: `data-center="lon,lat"`, `data-zoom`, optional `data-pitch` and `data-bearing`, and `data-layers` (the layer ids shown at that step)
-   - the `window.STORY` block: data path, layers (MapLibre layer specs), legend and popup text
+   - the opening `.chart-col` and each `<section class="step">`: `data-center="lon,lat"`, `data-zoom`, optional `data-pitch` and `data-bearing`, and `data-layers` (the layer ids shown at that step)
+   - the `window.STORY` block: data path, chart, places for the jump menu, color ramp, layers (MapLibre layer specs with a key symbol) and hover text
    - the Process section: data sources, method, validation, limits
 
 ### Accessibility choices
 
-- **Color ramps.** Vegetation change uses ColorBrewer BrBG, a diverging brown to teal scheme. Alumni density uses a green sequential ramp, and the Dunkin' map pairs a purple county fill with orange points. All of them stay distinguishable for the common types of color vision deficiency. Lightness rises with magnitude, so the important values stand out on a dark map.
-- **Contrast.** `python3 tools/check_contrast.py` shows that every meaningful map color reaches at least 3:1 against the basemap land color, and the text and UI colors reach well over 4.5:1.
-- **Not color alone.** Legends have text labels, strong values are also outlined, and every feature's value can be read by clicking it.
+- **Color ramps.** Vegetation change uses a diverging brown to teal scheme based on ColorBrewer BrBG. Alumni density uses a green sequential ramp, and the Dunkin' map pairs a purple county fill with orange points. The strongest values stand out most from the background.
+- **Contrast.** `python3 tools/check_contrast.py` reads the colors from `js/config.js` and shows that every meaningful map color reaches at least 3:1 against the basemap land color, and text reaches at least 4.5:1.
+- **Not color alone.** Keys have text labels, strong values can also be outlined, and every feature's value can be read by hovering or tapping.
 - **Keyboard and screen readers.** Pins are real buttons with names, the project list duplicates the pins, skip links jump past the maps, and the story announces map changes through a live region.
 - **Motion.** If the system asks for reduced motion, fly-to animations become instant jumps and the pin pulse stops.
 - **Scrolling.** Story maps need Ctrl/⌘ + scroll or two fingers to zoom, so page scrolling never gets trapped in the map.
 
 ### Credits
 
-Basemap © [CARTO](https://carto.com/attributions), map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Mapping library: MapLibre GL JS (BSD-3-Clause).
+Basemap © [CARTO](https://carto.com/attributions), map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Mapping library: MapLibre GL JS (BSD-3-Clause). Type: Barlow by Jeremy Tribby (SIL Open Font License).

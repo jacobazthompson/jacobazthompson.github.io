@@ -6,166 +6,183 @@
   <title>New York vs. Tennessee: the Dunkin' wager · Jacob Thompson GIS Portfolio</title>
   <meta name="description" content="A data-backed answer to an office bet: which state has more Dunkin' locations, New York or Tennessee? 2025 data, validated and mapped.">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="../css/style.css?v=20261203">
-  <style>
-    .scoreboard { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 4px; max-width: 520px; }
-    .score { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 14px; }
-    .score b { display: block; font-size: 1.8rem; color: #ffa94d; line-height: 1.1; }
-    .score span { color: var(--muted); font-size: 0.9rem; }
-  </style>
+  <link rel="stylesheet" href="../css/style.css?v=20261230b">
 </head>
 <body>
   <a class="skip-link" href="#process">Skip to data sources, validation and limits</a>
 
-  <header class="story-header">
+  <header class="band masthead"><div class="in">
     <a class="back" href="../index.html#dunkin-ny-tn">← Back to the map</a>
     <h1>New York vs. Tennessee: the Dunkin' wager</h1>
-    <p class="lede">A friendly bet with a coworker: which state has more Dunkin' locations? I settled it the only way a GIS analyst can, with validated 2025 data and a map.</p>
-    <div class="scoreboard" aria-label="Final count">
-      <div class="score"><b>1,161</b><span>New York locations</span></div>
-      <div class="score"><b>75</b><span>Tennessee locations</span></div>
-    </div>
-  </header>
+    <p>A friendly bet with a coworker: which state has more Dunkin' locations? I settled it the only way a GIS analyst can, with validated 2025 data and a map.</p>
+  </div></header>
 
   <main>
-    <div class="scrolly">
-      <div class="map-wrap">
-        <div id="story-map" role="region" aria-label="Interactive map of Dunkin' locations in New York and Tennessee as orange points, with counties that have at least one location filled in purple. The text steps describe what it shows."></div>
-        <details class="map-ui" id="map-ui" open>
-          <summary class="map-box">Legend and layers</summary>
-          <div class="map-box" id="legend"></div>
-          <fieldset class="map-box" id="layer-toggles">
-            <legend><h3>Layers</h3></legend>
-          </fieldset>
-        </details>
-        <p class="visually-hidden" aria-live="polite" id="map-status"></p>
-      </div>
+    <section class="band"><div class="in duo">
+        <div class="chart-col" data-center="-81.5,39.5" data-zoom="4.6" data-layers="counties,outlines,stores">
+          <h2>New York has about 15 Dunkin' locations for every one in Tennessee</h2>
+          <p class="note">Dunkin' locations in each state, 2025.</p>
+          <div id="chart"></div>
+          <p>Adjusted for population, that's about 5.7 locations per 100,000 residents in New York and 1.1 in Tennessee (2020 Census).</p>
+        </div>
+        <div class="map-col">
+          <div class="map-head">
+            <h2>Every Dunkin' in New York and Tennessee</h2>
+            <p class="note">Hover or tap a county or a dot for details.</p>
+            <div class="key" id="key" role="group" aria-label="Map key and layers"></div>
+          </div>
+          <div class="map-box">
+            <div id="story-map" role="region" aria-label="Interactive map of Dunkin' locations in New York and Tennessee as orange points, with counties that have at least one location filled in purple. The text steps describe what it shows."></div>
+            <div class="go">
+              <select id="place" aria-label="Jump to a place"></select>
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            </div>
+            <div id="tip"></div>
+            <p id="load" role="status">Loading the map…</p>
+          </div>
+          <p class="note map-foot">A county is filled in if it has at least one Dunkin'.</p>
+          <p class="visually-hidden" aria-live="polite" id="map-status"></p>
+        </div>
+        <div class="steps">
+          <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="outlines">
+            <h2>A landslide wager turned to a data project:</h2>
+            <p>A friendly conversation turned into a wager during my internship at metro water services. I was enjoying a coffee from Dunkin', when I was approached and was asked how I was enjoying a taste of the South; to which I replied that Dunkin' was a staple in the Northern States. My coworker doubted it, and refused to let a simple web search suffice. We bet a coffee to whoever could create the most compelling evidence of Dunkin's regional claim.</p>
+          </section>
 
-      <div class="steps">
-        <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="outlines">
-          <h2>A landslide wager turned to a data project:</h2>
-          <p>A friendly conversation turned into a wager during my internship at metro water services. I was enjoying a coffee from Dunkin', when I was approached and was asked how I was enjoying a taste of the South; to which I replied that Dunkin' was a staple in the Northern States. My coworker doubted it, and refused to let a simple web search suffice. We bet a coffee to whoever could create the most compelling evidence of Dunkin's regional claim.</p>
-        </section>
+          <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="outlines,stores">
+            <h2>Every location, mapped.</h2>
+            <p>I geolocated every dunkin location by developing a specialized web-scraper script to pull all the addresses of every dunkin in each state tab, and put them in a csv. I then geocoded them, and cross-referenced a sample count with google maps.</p>
+            <p>New York counted 1,161, while Tennessee only 75. That's about 15 New York stores for every one in Tennessee. Check. Mate.</p>
+          </section>
 
-        <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="outlines,stores">
-          <h2>Every location, mapped.</h2>
-          <p>I geolocated every dunkin location by developing a specialized web-scraper script to pull all the addresses of every dunkin in each state tab, and put them in a csv. I then geocoded them, and cross-referenced a sample count with google maps.</p>
-          <p>New York counted 1,161, while Tennessee only 75. That's about 15 New York stores for every one in Tennessee. Check. Mate.</p>
-        </section>
+          <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="counties,outlines,stores">
+            <h2>But I wasn't done.</h2>
+            <p>I wanted to ensure every metric could be proven no matter how my opponent flipped the information. I counted all counties with at least one Dunkin', and filled it in with purple. In New York, that's 58 of 62 counties. Only Hamilton, Schoharie, Washington and Wyoming go without. In Tennessee, it's 29 of 95.</p>
+          </section>
 
-        <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="counties,outlines,stores">
-          <h2>But I wasn't done.</h2>
-          <p>I wanted to ensure every metric could be proven no matter how my opponent flipped the information. I counted all counties with at least one Dunkin', and filled it in with purple. In New York, that's 58 of 62 counties. Only Hamilton, Schoharie, Washington and Wyoming go without. In Tennessee, it's 29 of 95.</p>
-        </section>
+          <section class="step" data-center="-73.9,40.72" data-zoom="9.6" data-layers="counties,outlines,stores">
+            <h2>New York City alone wins the bet</h2>
+            <p>Queens (142), Manhattan (121), Brooklyn (108) and the Bronx (63) together have 434 locations. That's almost six times Tennessee's statewide total. Click any county or dot for details.</p>
+          </section>
 
-        <section class="step" data-center="-73.9,40.72" data-zoom="9.6" data-layers="counties,outlines,stores">
-          <h2>New York City alone wins the bet</h2>
-          <p>Queens (142), Manhattan (121), Brooklyn (108) and the Bronx (63) together have 434 locations. That's almost six times Tennessee's statewide total. Click any county or dot for details.</p>
-        </section>
+          <section class="step" data-center="-86,35.85" data-zoom="6.2" data-layers="counties,outlines,stores">
+            <p>What started as a silly premise resulted in an interesting project. While I knew New York would obviously have more Dunkin's, I was curious on how far I could break it down. Here's what I found:</p>
+            <h2>Tennessee's Dunkin' follows its cities</h2>
+            <p>Tennessee Dunkin locations cluster in urban areas: Knox County (12), Davidson (10) and Shelby (7), respectively representing Knoxville, Nashville and Memphis.</p>
+            <p>Even adjusted for population, New York leads: about 5.7 locations per 100,000 residents, against about 1.1 in Tennessee (2020 Census).</p>
+          </section>
 
-        <section class="step" data-center="-85.8,35.85" data-zoom="6.4" data-layers="counties,outlines,stores">
-          <p>What started as a silly premise resulted in an interesting project. While I knew New York would obviously have more Dunkin's, I was curious on how far I could break it down. Here's what I found:</p>
-          <h2>Tennessee's Dunkin' follows its cities</h2>
-          <p>Tennessee Dunkin locations cluster in urban areas: Knox County (12), Davidson (10) and Shelby (7), respectively representing Knoxville, Nashville and Memphis.</p>
-          <p>Even adjusted for population, New York leads: about 5.7 locations per 100,000 residents, against about 1.1 in Tennessee (2020 Census).</p>
-        </section>
+          <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="counties,outlines,stores">
+            <h2>Your turn</h2>
+            <p>Pan and zoom the map (Ctrl or ⌘ with the scroll wheel, or two fingers), turn layers on and off, and click counties and dots. Below is how the count was checked, because a bet is only as good as its data.</p>
+          </section>
+        </div>
+    </div></section>
 
-        <section class="step" data-center="-81.5,39.5" data-zoom="4.6" data-layers="counties,outlines,stores">
-          <h2>Your turn</h2>
-          <p>Pan and zoom the map (Ctrl or ⌘ with the scroll wheel, or two fingers), turn layers on and off, and click counties and dots. Below is how the count was checked, because a bet is only as good as its data.</p>
-        </section>
-      </div>
-    </div>
-
-    <section class="process" id="process" aria-labelledby="process-title">
+    <section class="band tint process" id="process" aria-labelledby="process-title"><div class="in">
       <h2 id="process-title">Process</h2>
 
-      <h3>Data sources</h3>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th scope="col">Dataset</th><th scope="col">Provider</th><th scope="col">Used for</th></tr></thead>
-          <tbody>
-            <tr><td>Dunkin' store addresses, NY and TN (2025)</td><td>Web scraper I built</td><td>Store locations</td></tr>
-            <tr><td>Business listings for Dunkin' Donuts, NY and TN (2025)</td><td>Infogroup, exported from an online mapping service</td><td>Cross-checking counts</td></tr>
-            <tr><td>Counties (shoreline)</td><td>NYS GIS Program Office, NYS Civil Boundaries</td><td>New York counties</td></tr>
-            <tr><td><a href="https://hub.arcgis.com/datasets/tnmap::tn-county-boundaries/about">TN County Boundaries</a></td><td>TNMap, State of Tennessee (ArcGIS Hub)</td><td>Tennessee counties</td></tr>
-            <tr><td>2020 Census population</td><td>US Census Bureau</td><td>Locations per 100,000 residents</td></tr>
-          </tbody>
-        </table>
+      <div class="block">
+        <h3>Data sources</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Dataset</th><th scope="col">Provider</th><th scope="col">Used for</th></tr></thead>
+            <tbody>
+              <tr><td>Dunkin' store addresses, NY and TN (2025)</td><td>Web scraper I built</td><td>Store locations</td></tr>
+              <tr><td>Business listings for Dunkin' Donuts, NY and TN (2025)</td><td>Infogroup, exported from an online mapping service</td><td>Cross-checking counts</td></tr>
+              <tr><td>Counties (shoreline)</td><td>NYS GIS Program Office, NYS Civil Boundaries</td><td>New York counties</td></tr>
+              <tr><td><a href="https://hub.arcgis.com/datasets/tnmap::tn-county-boundaries/about">TN County Boundaries</a></td><td>TNMap, State of Tennessee (ArcGIS Hub)</td><td>Tennessee counties</td></tr>
+              <tr><td>2020 Census population</td><td>US Census Bureau</td><td>Locations per 100,000 residents</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-
-      <h3>Method</h3>
-      <ol>
-        <li>Built a web scraper that pulled the address of every Dunkin' in New York and Tennessee into a CSV.</li>
-        <li>Geocoded the addresses, cross-referenced them against exported Infogroup listings, and deleted locations that are no longer operating.</li>
-        <li>Joined each store to the county it falls in, and flagged counties with at least one store.</li>
-      </ol>
-
-      <h3>Validation</h3>
-      <ul>
-        <li>Counts were checked against the exported Infogroup listings, and a sample was checked in Google Maps, before the bet was called.</li>
-        <li>Closed locations were removed by hand.</li>
-        <li>For this web version, duplicate store IDs were removed: 19 in New York and 5 in Tennessee, the same store listed twice. One store in Greenwich, Connecticut, which had come in with the New York results, was also dropped. That changed the totals from 1,181 to 1,161 and from 80 to 75. New York still wins by a mile.</li>
-        <li>Every remaining store falls inside a county in its own state.</li>
-      </ul>
-
-      <h3>Limits</h3>
-      <ul>
-        <li>Store lists lag reality. Stores open and close faster than any website or database updates.</li>
-        <li>Two Tennessee stores share one address on Phillip Fulmer Ave in Knoxville. They have different IDs, so both are kept.</li>
-        <li>Five New York stores were geocoded as "tied" (the address matched more than one candidate spot), so their dots may be slightly off. They are real stores and stay in the count.</li>
-        <li>A county counts as purple whether it has 1 store or 142. Click a county for its actual count.</li>
-        <li>This map answers a bet. It says nothing about the coffee.</li>
-      </ul>
-
-      <h3>Accessibility</h3>
-      <p>Orange and purple sit on opposite sides of the color wheel and stay distinct for the common types of color vision deficiency. The purple fill reaches 3.8:1 contrast with the basemap, and each orange dot has a dark ring, so it stands out against both purple and the dark map. Counts are also given as text in the story and in the popups.</p>
-    </section>
+      <div class="cols">
+      <div>
+        <h3>Method</h3>
+        <ol>
+          <li>Built a web scraper that pulled the address of every Dunkin' in New York and Tennessee into a CSV.</li>
+          <li>Geocoded the addresses, cross-referenced them against exported Infogroup listings, and deleted locations that are no longer operating.</li>
+          <li>Joined each store to the county it falls in, and flagged counties with at least one store.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Validation</h3>
+        <ul>
+          <li>Counts were checked against the exported Infogroup listings, and a sample was checked in Google Maps, before the bet was called.</li>
+          <li>Closed locations were removed by hand.</li>
+          <li>For this web version, duplicate store IDs were removed: 19 in New York and 5 in Tennessee, the same store listed twice. One store in Greenwich, Connecticut, which had come in with the New York results, was also dropped. That changed the totals from 1,181 to 1,161 and from 80 to 75. New York still wins by a mile.</li>
+          <li>Every remaining store falls inside a county in its own state.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Limits</h3>
+        <ul>
+          <li>Store lists lag reality. Stores open and close faster than any website or database updates.</li>
+          <li>Two Tennessee stores share one address on Phillip Fulmer Ave in Knoxville. They have different IDs, so both are kept.</li>
+          <li>Five New York stores were geocoded as "tied" (the address matched more than one candidate spot), so their dots may be slightly off. They are real stores and stay in the count.</li>
+          <li>A county counts as purple whether it has 1 store or 142. Click a county for its actual count.</li>
+          <li>This map answers a bet. It says nothing about the coffee.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Accessibility</h3>
+        <p>Orange and purple sit on opposite sides of the color wheel and stay distinct for the common types of color vision deficiency. The purple fill reaches at least 3:1 contrast with the basemap, and each orange dot has a dark ring, so it stands out against both purple and the map. Counts are also given as text in the story and when you hover or tap.</p>
+      </div>
+      </div>
+    </div></section>
   </main>
 
-  <footer>
+  <footer class="band"><div class="in"><p>
     Data: Dunkin' store addresses (own web scraper, 2025), Infogroup (2025), NYS GIS Program Office, TNMap, US Census Bureau · Basemap © <a href="https://carto.com/attributions">CARTO</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ·
     <a href="../index.html">Back to all projects</a>
-  </footer>
+  </p></div></footer>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="../js/config.js?v=20261203"></script>
+  <script src="../js/config.js?v=20261230b"></script>
   <script>
-    // Colors are checked in tools/check_contrast.py
-    const PURPLE = "#7b5cc4", ORANGE = "#ffa94d";
+    // Colors come from js/config.js (c), and are checked in tools/check_contrast.py
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const kind = (k) => ["==", ["get", "kind"], k];
     const STATE = { NY: "New York", TN: "Tennessee" };
-    window.STORY = {
+    window.STORY = (c) => ({
       data: "../data/dunkin-ny-tn.geojson",
+      chart: {
+        axis: "Dunkin' locations", max: 1200, ticks: [0, 300, 600, 900, 1200],
+        alt: "Column chart. New York has 1,161 Dunkin' locations and Tennessee has 75.",
+        bars: [
+          { label: "New York", sub: "58 of 62 counties", value: 1161, color: "var(--accent)" },
+          { label: "Tennessee", sub: "29 of 95 counties", value: 75, color: "var(--grey)" },
+        ],
+      },
+      places: [
+        { label: "Both states", center: [-81.5, 39.5], zoom: 4.6 },
+        { label: "New York State", center: [-75.8, 42.8], zoom: 6.3 },
+        { label: "New York City", center: [-73.9, 40.72], zoom: 9.6 },
+        { label: "Tennessee", center: [-86, 35.85], zoom: 6.2 },
+        { label: "Nashville", center: [-86.78, 36.16], zoom: 9.5 },
+      ],
       layers: [
-        { id: "counties", label: "Counties with a Dunkin'", popup: true, layer: {
+        { id: "counties", label: "Counties with a Dunkin'", tip: true, symbol: { type: "fill", color: c.purple }, layer: {
           type: "fill", filter: ["all", kind("county"), [">", ["get", "stores"], 0]],
-          paint: { "fill-color": PURPLE, "fill-opacity": 0.9 } } },
-        { id: "outlines", label: "County outlines", popup: true, layer: {
+          paint: { "fill-color": c.purple, "fill-opacity": 0.9 } } },
+        { id: "outlines", label: "County outlines", tip: true, symbol: { type: "box", color: c.county }, layer: {
           type: "line", filter: kind("county"),
-          paint: { "line-color": "#a9b4bf", "line-width": 0.6, "line-opacity": 0.7 } } },
-        { id: "stores", label: "Dunkin' locations", popup: true, layer: {
+          paint: { "line-color": c.county, "line-width": 0.8 } } },
+        { id: "stores", label: "Dunkin' locations", tip: true, symbol: { type: "dot", color: c.orange, stroke: "#1b1613" }, layer: {
           type: "circle", filter: kind("store"),
           paint: {
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.5, 8, 4, 12, 7],
-            "circle-color": ORANGE, "circle-stroke-color": "#111111",
-            "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 4, 0.8, 10, 1.8],
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.8, 8, 4.5, 12, 8],
+            "circle-color": c.orange, "circle-stroke-color": "#1b1613",
+            "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 4, 0.8, 10, 1.6],
           } } },
       ],
-      legend: {
-        title: "Dunkin' in NY and TN, 2025",
-        items: [
-          { color: ORANGE, label: "Dunkin' location", round: true },
-          { color: PURPLE, label: "County with at least one" },
-        ],
-        note: "Click a county or a dot for details.",
-      },
-      popup: (p) => p.kind === "store"
-        ? `<strong>Dunkin'</strong><br>${esc(p.street)}, ${esc(p.city)}, ${esc(p.state)}<br>${esc(p.county)} County`
-        : `<strong>${esc(p.NAME)} County, ${STATE[p.state] || ""}</strong><br>${Number(p.stores) === 1 ? "1 location" : Number(p.stores).toLocaleString("en-US") + " locations"}`,
-    };
+      tip: (p) => p.kind === "store"
+        ? `<b>Dunkin'</b><br>${esc(p.street)}, ${esc(p.city)}, ${esc(p.state)}<br>${esc(p.county)} County`
+        : `<b>${esc(p.NAME)} County, ${STATE[p.state] || ""}</b><br>${Number(p.stores) === 1 ? "1 location" : Number(p.stores).toLocaleString("en-US") + " locations"}`,
+    });
   </script>
-  <script src="../js/story.js?v=20261203"></script>
+  <script src="../js/story.js?v=20261230b"></script>
 </body>
 </html>
