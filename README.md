@@ -13,6 +13,7 @@ This portfolio is itself a map. Every project is a glowing pin on a dark basemap
 | [Where are Binghamton alumni?](https://jacobazthompson.github.io/projects/binghamton-alumni.html) | About 140,000 Binghamton University alumni across the US. Four in five live in the Northeast. |
 | [Coachella Valley vegetation change](https://jacobazthompson.github.io/projects/coachella-valley.html) | June greenness from 2015 to 2025 across the Agua Caliente reservation's checkerboard, from Landsat, per square-mile section. |
 | [New York vs. Tennessee: the Dunkin' wager](https://jacobazthompson.github.io/projects/dunkin-ny-tn.html) | A coffee bet settled with a web scraper, geocoding and a county map: 1,161 locations in New York to Tennessee's 75. |
+| [Bodega cats vs. rats](https://jacobazthompson.github.io/projects/bodega-cats.html) | Whether bodega cats control rodents in New York City. Bodegas with a cat had fewer signs of mice, but just as many signs of rats. |
 
 ## GIS experience
 
@@ -58,8 +59,10 @@ about.html                     About page: experience, skills, education and map
 projects/binghamton-alumni.html Story page: where Binghamton alumni live
 projects/coachella-valley.html Story page: vegetation change
 projects/dunkin-ny-tn.html     Story page: Dunkin' locations in NY and TN
+projects/bodega-cats.html      Chart and map page: bodega cats and rodents (its own D3 map, not js/story.js)
 data/projects.json             The list of pins: title, place, center, zoom, summary, url
 data/*.geojson                 Map data for each story
+data/bodega-cats/*.json        Map data for the bodega cats page (EPSG:2263, offset by 913000,120000, in 10 ft units)
 css/style.css                  All styles
 js/config.js                   Basemap URL, reduced motion check, fallback basemap
 js/home.js                     Homepage pins, fly-to and project card

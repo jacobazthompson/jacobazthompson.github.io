@@ -34,5 +34,17 @@
     "zoom": 6.3,
     "summary": "A friendly office bet settled with validated 2025 data: New York has 1,161 Dunkin' locations to Tennessee's 75, and 58 of its 62 counties have at least one.",
     "url": "projects/dunkin-ny-tn.html"
+  },
+  {
+    "id": "bodega-cats",
+    "title": "Bodega cats vs. rats",
+    "place": "New York City",
+    "center": [
+      -73.96,
+      40.71
+    ],
+    "zoom": 10.3,
+    "summary": "A chart and map testing whether bodega cats control rodents in New York City. Bodegas with a cat had signs of mice about a third less often than similar ones without, but signs of rats just as often.",
+    "url": "projects/bodega-cats.html"
   }
 ]

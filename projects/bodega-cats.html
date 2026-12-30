@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bodega cats vs. rats · Jacob Thompson GIS Portfolio</title>
+  <meta name="description" content="Do bodega cats control rats in New York City? A chart and an interactive map of cats, building rat inspections and 311 calls.">
+  <link rel="stylesheet" href="../css/style.css?v=20261203">
+  <style>
+    .cats { max-width: 1400px; margin: 0 auto; padding: 0 16px; --line: var(--panel-border); --ink: var(--text); --mute: var(--muted); --land: #1d2329; --water: #0b0d10; --road: #343d47; --awn: #ffcb1f; --red: #ef3524; --grey: #8f979f; --blue: #7cc4ff; }
+    .cats *, #st * { min-width: 0; }
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+    .duo.main { margin-top: 28px; }
+    .cats h2 { font-size: 1.3rem; margin: 0 0 8px; } .cats h3 { margin: 0 0 6px; }
+    .note { font-size: 0.85rem; color: var(--muted); margin: 0 0 12px; }
+    .rel { position: relative; }
+    #ch { width: 100%; height: 460px; display: block; }
+    #ch text { font: 500 14px var(--font); fill: var(--muted); } #ch .tk { fill: var(--text); } #ch .k { font-weight: 700; fill: var(--text); }
+    #catmap { position: relative; height: 560px; background: var(--water); border: 1px solid var(--panel-border); border-radius: var(--radius); overflow: hidden; }
+    #cv { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } #cv:active { cursor: grabbing; } #cv:focus-visible { outline-offset: -3px; }
+    .go { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: end; }
+    .go button, .go select { font: 600 0.9rem var(--font); min-height: 44px; min-width: 44px; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--panel); color: var(--text); cursor: pointer; padding: 0 12px; }
+    #tip, #ctip { position: absolute; z-index: 2; pointer-events: none; background: var(--text); color: #111; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; line-height: 1.4; display: none; }
+    #tip { max-width: 270px; } #ctip { width: 230px; }
+    #load { position: absolute; inset: auto 0 16px; text-align: center; font-size: 0.9rem; }
+    .key { margin: 0 0 14px; font-size: 0.88rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: center; }
+    .key label { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; } .key label > svg, .key label > b { flex: none; }
+    .key input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+    .key .q { font: 800 24px/1 var(--font); width: 22px; text-align: center; } .key .o { width: 12px; height: 12px; border: 2px solid; border-radius: 50%; margin: 0 5px; }
+    .dots, #calls { grid-column: 1 / -1; } .dots { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 6px; }
+    .dots i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--text); margin-right: 7px; vertical-align: -2px; }
+    .ramp5, .lab { display: grid; grid-template-columns: repeat(5, 1fr); } .ramp5 { height: 12px; margin-top: 4px; background: var(--land); } .ramp5 i { opacity: 0.8; }
+    .lab { font-size: 0.8rem; text-align: center; margin-top: 3px; }
+    .whole { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 20px 24px; margin-top: 40px; }
+    .whole .duo { margin-top: 16px; } .whole p:last-child { margin-bottom: 0; }
+    .st { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 4px 28px; padding: 16px 0; border-top: 1px solid var(--panel-border); } .st p { margin: 0; } .st p:last-child { grid-column: 2; } .st .note { margin: 0; }
+    @media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 600px) { .key, .st { grid-template-columns: minmax(0, 1fr); } .st p:last-child { grid-column: 1; } }
+  </style>
+</head>
+<body style="color-scheme: dark">
+  <a class="skip-link" href="#process">Skip to data sources, method and limits</a>
+
+  <header class="story-header" style="max-width: 1400px">
+    <a class="back" href="../index.html#bodega-cats">← Back to the map</a>
+    <h1>I wanted to see if cats are an effective biological control against rats: Here’s what I found.</h1>
+    <p class="lede">Not for rats, as far as inspectors can see. Bodegas with a cat had signs of rats as often as similar bodegas without one. But signs of mice turned up about a third less often.</p>
+  </header>
+
+  <main>
+    <div class="cats">
+<div class="duo main">
+<div><h2>Bodegas with a cat had fewer mice, but just as many rats</h2><p class="note">State food inspections, bodegas only. The thin lines are the 95% range.</p>
+<div class="rel"><svg id="ch" role="img" aria-label="Column chart. Signs of mice were found in 15% of inspections of bodegas with a cat and 24% without. Signs of rats were found in 7% of both."></svg><div id="ctip"></div></div>
+<p>The “no cat” columns are adjusted to bodegas of the same size, in the same borough, with the same number of other problems. “Cat” means the inspector wrote one down.</p></div>
+<div><h2>Which cat bodegas passed their rat inspection</h2><p class="note">Hover or tap a cat to see the rat and mouse calls near it.</p>
+<div class="key"><div class="dots"><span><i id="d0"></i>Passed for rats</span><span><i id="d1"></i>Failed for rats</span><span><i id="d2"></i>Not inspected</span></div>
+<label for="lc"><input type="checkbox" id="lc" checked><svg width="22" height="20" viewBox="-11 -12 22 22" aria-hidden="true"><path d="M-8,-10L-2.2,-6.4H2.2L8,-10C10,1 7,7.6 0,7.6C-7,7.6-10,1-8,-10Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Cats on Catmaps (133)</label><label for="li"><input type="checkbox" id="li"><b class="q">?</b>Cats noted by inspectors (610)</label>
+<label for="ln"><input type="checkbox" id="ln"><b class="o"></b>Bodegas with no cats (4,135)</label><label for="vc"><input type="checkbox" id="vc">Rat movement (311 calls)</label>
+<div id="calls" hidden><b>Rat movement: 311 calls in each hexagon</b><div class="ramp5" id="steps"></div><div class="lab"><span>1–2</span><span>3–6</span><span>7–15</span><span>16–39</span><span>40+</span></div><p class="note" style="margin:4px 0 0">Two years of calls. Darker red means more. This shows where people reported rats.</p></div></div>
+<div id="catmap"><canvas id="cv" tabindex="0" role="img" aria-label="Map of New York City bodegas, with cats colored yellow if the building passed its latest city rat inspection and red if it failed. Use plus, minus and arrow keys to move."></canvas>
+<div class="go"><select id="place" aria-label="Jump to a place"></select><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
+<div id="tip"></div><div id="load" role="status">Loading the map…</div></div>
+<p style="margin-top:12px">The colors show the building’s latest city rat inspection, which covers the whole property, not just the shop. Don’t judge the cats by color alone: the city chooses which buildings to inspect, and state inspectors mostly write down a cat when a shop already has violations.</p>
+</div>
+</div>
+
+<section class="whole"><h2>This doesn’t tell the whole story</h2>
+<div class="duo"><div>
+<h3>A cat may be holding rats back</h3><p>Some delis have rats around all the time. A cat there could be keeping a bad problem from getting worse, and the deli would still show signs of rats when an inspector visits. Nobody can see how many rats there would be without the cat.</p>
+<p>There’s one hint. Bodegas with a cat at one inspection had signs of rodents at the next one 9% of the time, against 12% expected without a cat. That counts mice and rats together.</p></div>
+<div><h3>A cat does things a trap can’t</h3><p>A trap waits in one spot until something steps on it. A cat moves around the shop, and rodents may hide or stay away just because it’s there.</p><p>That could make cats more versatile, but I didn’t test it, and the one study below that compared them found daily trapping worked better.</p></div></div></div></section>
+    </div>
+
+    <section class="process" id="process" aria-labelledby="studies-title">
+      <h2 id="studies-title">What other studies found</h2>
+      <div id="st"></div>
+
+      <h2>Process</h2>
+      <h3>Data sources</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Provider</th><th scope="col">Dates</th><th scope="col">Used for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://catmaps.nyc/">Cat locations</a></td><td>Catmaps.nyc</td><td>Pulled December 2026</td><td>133 cat spots on the map</td></tr>
+            <tr><td><a href="https://data.ny.gov/d/d6dy-3h7r">Food safety inspections</a></td><td>New York State</td><td>November 25, 2024 to November 24, 2026</td><td>The chart, and 610 bodegas where an inspector noted a cat</td></tr>
+            <tr><td><a href="https://data.cityofnewyork.us/d/p937-wjvj">Rodent inspections</a></td><td>NYC Health Department</td><td>December 2024 to December 2026</td><td>Passed or failed colors</td></tr>
+            <tr><td><a href="https://data.cityofnewyork.us/d/erm2-nwe9">311 service requests</a></td><td>NYC Open Data</td><td>December 25, 2024 to December 24, 2026</td><td>38,522 rat sightings and 2,336 mouse sightings</td></tr>
+            <tr><td><a href="https://data.cityofnewyork.us/d/5zhs-2jue">Building footprints</a></td><td>NYC Open Data</td><td>Current release</td><td>Matching each spot to its building</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Method</h3>
+      <ol>
+        <li>Picked out bodegas by store name and size, since the state’s list doesn’t mark them. All 133 Catmaps cats count as bodega cats, though some live in other kinds of shop.</li>
+        <li>For the chart, used the 1,955 inspections where a bodega was already cited for a serious problem other than pests, so the inspector was writing things up either way. Signs of rodents are droppings, gnawing, or a live or dead animal.</li>
+        <li>Adjusted the “no cat” columns to bodegas of the same size, in the same borough, with the same number of other problems.</li>
+        <li>Matched each spot on the map to its building’s latest first-visit city rat inspection.</li>
+        <li>Counted 311 rat and mouse sightings within 250 feet of each spot, and rat sightings in each hexagon.</li>
+      </ol>
+
+      <h3>Limits</h3>
+      <ul>
+        <li>This is a pattern, not proof. Owners who get a cat may also set more traps, and nobody recorded when each cat arrived.</li>
+        <li>“No cats” means none is on Catmaps or in an inspector’s notes. Some of those bodegas may have one.</li>
+        <li>Yellow means no signs of rats, so it includes 7 Catmaps cats and 31 noted by inspectors whose buildings failed for another reason, such as mice, garbage or clutter. The city doesn’t say which.</li>
+        <li>Gray means no city rat inspection since December 2024: 47 Catmaps cats and 316 noted by inspectors.</li>
+        <li>311 calls show where people report rats, not how many live there, and not rats being tracked. The hexagons count calls from anywhere, not just bodegas.</li>
+      </ul>
+
+      <h3>Accessibility</h3>
+      <p>Hovering over or tapping any spot spells out its result, so color is never the only way to read it. The map moves with the plus, minus and arrow keys, and jumps instead of gliding when your system asks for reduced motion.</p>
+    </section>
+  </main>
+
+  <footer>
+    Data: <a href="https://catmaps.nyc/">Catmaps.nyc</a>, New York State food safety inspections, NYC Open Data ·
+    <a href="../index.html">Back to all projects</a>
+  </footer>
+
+  <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js"></script>
+  <script>
+  {
+    const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+    // ---- charts
+    const RT=[['Mice',15,12.5,18.6,24,21.6,27.1],['Rats',7,4.5,8.4,7,5.7,8.9]];
+    const ch=$('ch'),ct=$('ctip');function chart(){const w=ch.clientWidth,hh=460,l=66,r=10,t0=14,bt=100,sw=(w-l-r)/2,bw=Math.min(84,sw*.36),y=v=>t0+(30-v)/30*(hh-t0-bt);let o='';
+     for(const v of[0,10,20,30])o+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+5}" text-anchor="end" class="tk">${v}%</text>`;
+     RT.forEach((d,i)=>{const c=l+sw*(i+.5);[[c-bw-3,d[1],d[2],d[3],'var(--awn)','Cat'],[c+3,d[4],d[5],d[6],'var(--grey)','No cat']].forEach(([x,v,a,b,f,n])=>{const m=x+bw/2;
+      o+=`<path d="M${x},${y(0)}V${y(v)+4}q0,-4 4,-4H${x+bw-4}q4,0 4,4V${y(0)}Z" fill="${f}"/><path d="M${m},${y(a)}V${y(b)}M${m-6},${y(a)}h12M${m-6},${y(b)}h12" stroke="var(--ink)" stroke-width="1.5" fill="none"/><text x="${m}" y="${y(b)-9}" text-anchor="middle" class="k" style="font-size:20px">${v}%</text><text x="${m}" y="${hh-78}" text-anchor="middle" class="tk">${n}</text><rect data-t="${d[0]}, ${n.toLowerCase()}: ${v}%<br>95% range: ${a}% to ${b}%" data-x="${m}" x="${x}" y="0" width="${bw}" height="${y(0)}" fill="transparent"/>`});
+      o+=`<text x="${c}" y="${hh-52}" text-anchor="middle" class="k">${d[0]}</text>`});
+     o+=`<path d="M${l},${t0}V${y(0)}H${w-r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text class="k" x="${l+(w-l-r)/2}" y="${hh-14}" text-anchor="middle">What inspectors found signs of</text><text class="k" transform="translate(16,${(t0+y(0))/2}) rotate(-90)" text-anchor="middle">Bodega inspections that found it (%)</text>`;ch.innerHTML=o;
+     ch.querySelectorAll('rect').forEach(e=>{e.onpointermove=e.onclick=()=>{ct.innerHTML=e.dataset.t;ct.style.display='block';ct.style.left=Math.max(0,Math.min(w-230,e.dataset.x-115))+'px';ct.style.top=y(6)+'px'}});ch.onpointerleave=()=>ct.style.display='none'}
+    $('st').innerHTML=[
+    ['Cats can hold a cleared area','Farms, 1953','Elton found that enough cats could keep farm buildings free of rats, but only after the rats had been cleared out by other means. This comes from a 2026 review that describes the study.','https://www.mdpi.com/2076-2615/16/3/417','Calver and others, 2026'],
+    ['Rats hide when cats are around','Brooklyn, 2018','Cameras in a recycling building caught 306 videos over 79 days. Rats showed themselves less on days with more cats, but cats killed only two. The rats were still there.','https://www.frontiersin.org/article/10.3389/fevo.2018.00146/full','Parsons and others, 2018'],
+    ['Cats plus dogs worked, cats alone didn’t','Eswatini, 2017','Across 40 rural homesteads, rodents were less active where both cats and dogs lived. Cats alone made no significant difference.','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5291527/','Mahlaba and others, 2017'],
+    ['Cats mostly catch small rats','Baltimore, 2009','Alleys with more cats didn’t have fewer rats. More than three-quarters of the rats killed weighed 200 g or less, well short of a full-grown rat.','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2686234/','Glass and others, 2009'],
+    ['Daily trapping beat cats','Bangladesh, 2020','Researchers compared cats, poison and snap traps for protecting stored rice. Cats had a limited effect, and trapping every day worked best. Each method was tried in different villages, so the places may explain some of the gap.','https://pmc.ncbi.nlm.nih.gov/articles/PMC7552224','Krijger and others, 2020']
+    ].map(([h,w,t,u,c])=>`<div class="st"><div><b>${h}</b><div class="note">${w}</div></div><p>${t}</p><p><a href="${u}">${c}</a></p></div>`).join('');
+    const chRO=new ResizeObserver(chart);chRO.observe(ch);
+    // ---- map. Coordinates are EPSG:2263, offset by (913000,120000), in 10 ft units
+    const cv=$('cv'),cx=cv.getContext('2d'),tip=$('tip');
+    let hm=new Map(),W=0,h=0,dpr=1,t=d3.zoomIdentity,D={},ready=false,hot=-1,raf=0,C={},pathA,pathS=[],_;
+    const Y=y=>-y,css=n=>{const e=document.createElement('i');e.style.color=`var(${n})`;$('catmap').append(e);const c=getComputedStyle(e).color;e.remove();return c};
+    function colours(){for(const n of['bg','ink','mute','land','water','road','awn','red','grey','blue'])C[n]=css('--'+n);
+     const dark=d3.lab(d3.rgb(C.bg)).l<50,s=dark?['#5a2018','#a8301f','#e8553c','#ffb59c']:['#f6c3b4','#e77f68','#c3261b','#6d0c0c'];
+     C.st=dark?['#fbe3da','#f4b09d','#e8745c','#cf3223','#970d14']:['#fbe3da','#f3b5a3','#e07a64','#b92d20','#6d0c0c'];C.few=dark?'#38342f':'#e2dfda';
+     $('steps').innerHTML=C.st.map(c=>`<i style="background:${c}"></i>`).join('');C.f=['#ffcb1f',dark?'#ef3524':'#d1281a',dark?'#8f867c':'#aaa197','#ffcb1f'];C.f.slice(0,3).forEach((c,i)=>$('d'+i).style.background=c)}
+    function decode(rings){const p=new Path2D();for(const r of rings){let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?p.lineTo(x,Y(y)):p.moveTo(x,Y(y))}}return p}
+    const SZ=1320/Math.sqrt(3),HX=(q,r)=>[SZ*(Math.sqrt(3)*q+Math.sqrt(3)/2*r),SZ*1.5*r].map((v,i)=>(v-(i?120000:913000))/10),bin=v=>v<.05?0:v<.1?1:v<.2?2:v<.35?3:4;
+    function heat(){const s=SZ/10*.97;cx.save();cx.clip(pathA);cx.globalAlpha=.8;for(const[q,r,,,c]of D.hexes)if(c){const[a,b]=HX(q,r);cx.beginPath();for(let i=0;i<6;i++){const g=Math.PI/3*i+Math.PI/6;cx.lineTo(a+s*Math.cos(g),-b+s*Math.sin(g))}cx.closePath();cx.fillStyle=C.st[c<3?0:c<7?1:c<16?2:c<40?3:4];cx.fill()}cx.restore()}
+    function cat(x,y,r,on,f){cx.beginPath();cx.moveTo(x-r,y-r*1.25);cx.lineTo(x-r*.28,y-r*.8);cx.lineTo(x+r*.28,y-r*.8);cx.lineTo(x+r,y-r*1.25);cx.bezierCurveTo(x+r*1.25,y+r*.1,x+r*.9,y+r*.95,x,y+r*.95);cx.bezierCurveTo(x-r*.9,y+r*.95,x-r*1.25,y+r*.1,x-r,y-r*1.25);cx.closePath();
+     cx.lineJoin='round';cx.strokeStyle='#fff';cx.lineWidth=on?6:3.4;cx.stroke();cx.fillStyle=f;cx.strokeStyle='#1b1613';cx.lineWidth=1.6;cx.fill();cx.stroke();
+     if(r>6){cx.fillStyle='#1b1613';for(const s of[-1,1]){cx.beginPath();cx.arc(x+s*r*.42,y,r*.15,0,7);cx.fill()}cx.beginPath();cx.moveTo(x-r*.14,y+r*.32);cx.lineTo(x+r*.14,y+r*.32);cx.lineTo(x,y+r*.5);cx.fill()}}
+    function draw(){raf=0;if(!ready||!W)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=C.water;cx.fillRect(0,0,W,h);
+     const world=()=>cx.setTransform(dpr*t.k,0,0,dpr*t.k,dpr*t.x,dpr*t.y),scr=()=>cx.setTransform(dpr,0,0,dpr,0,0);
+     world();cx.fillStyle=C.land;cx.fill(pathA);if($('vc').checked)heat();
+     cx.strokeStyle=C.road;cx.lineWidth=.9/t.k;if(t.k<.12)cx.stroke(pathA);if(t.k>.045){cx.lineWidth=(t.k>.12?1.6:.7)/t.k;cx.stroke(pathS[1])}if(t.k>.1){cx.lineWidth=.8/t.k;cx.stroke(pathS[0])}
+     scr();const P=([x,y])=>[t.x+x*t.k,t.y+Y(y)*t.k],inn=([x,y])=>x>-60&&y>-60&&x<W+60&&y<h+60,R=25*t.k;
+     if(t.k>.35){cx.font='500 13px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';const used=[];for(const[n,,ls]of D.streets){if(!n||/ (Exit|Ramp|En|Et|Loop)\b/i.test(n))continue;let x=0,y=0;const l=ls[0];if(!l)continue;let bx=null;for(let i=0;i<l.length;i+=2){x+=l[i];y+=l[i+1];const p=P([x,y]);if(!bx&&p[0]>60&&p[1]>30&&p[0]<W-60&&p[1]<h-20)bx=p}
+      if(bx&&!used.some(u=>Math.abs(u[0]-bx[0])<120&&Math.abs(u[1]-bx[1])<24)){used.push(bx);cx.strokeStyle=C.bg;cx.lineWidth=3;cx.strokeText(n,...bx);cx.fillStyle=C.ink;cx.fillText(n,...bx)}}}
+     const dot=(p,r,f,st,di)=>{cx.beginPath();if(di){cx.moveTo(p[0],p[1]-r);cx.lineTo(p[0]+r,p[1]);cx.lineTo(p[0],p[1]+r);cx.lineTo(p[0]-r,p[1]);cx.closePath()}else cx.arc(...p,r,0,7);cx.fillStyle=f;cx.strokeStyle=st;cx.lineWidth=t.k>.06?1.4:.6;cx.fill();cx.stroke()},z=Math.min(7,2.6+t.k*22);
+     if($('ln').checked)for(const f of[2,0,3,1])for(const m of D.nocat)if(m[3]===f){const p=P(m);if(inn(p))dot(p,Math.min(8,(f===2?1.6:2.4)+t.k*20),C.f[f],C.bg)}
+     if($('li').checked){const fs=Math.round(Math.min(30,15+t.k*45));cx.font=`800 ${fs}px ui-monospace,Menlo,Consolas,monospace`;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=4;cx.strokeStyle='#1b1613';for(const f of[2,0,3,1]){cx.fillStyle=C.f[f];for(const m of D.inspector)if(m[3]===f){const p=P(m);if(inn(p)){cx.strokeText('?',...p);cx.fillText('?',...p)}}}cx.textBaseline='alphabetic'}
+     if($('lc').checked)for(const f of[2,0,3,1])D.cats.forEach((c,i)=>{if(c[3]!==f)return;const p=P(c);if(!inn(p))return;if(R>10){cx.beginPath();cx.arc(...p,R,0,7);cx.strokeStyle=C.ink;cx.lineWidth=2;cx.stroke()}cat(p[0],p[1],Math.min(13,Math.max(6,4.5+t.k*60)),i===hot,C.f[c[3]])})}
+    const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+    const zoom=d3.zoom().scaleExtent([.008,2]).on('zoom',e=>{t=e.transform;tip.style.display='none';ask()}),sel=d3.select(cv);
+    const views=[['Manhattan and Brooklyn',998000,197000,64000],['Whole city',985000,197000,165000],['East Village',988500,203500,6500],['Williamsburg',996000,199500,8500],['Bushwick',1006500,193000,10000],['Chelsea',984000,210500,7500],['Upper East Side',996500,220500,10000]];
+    function go(i,ms=0){const[,x,y,s]=views[i],k=Math.min(h/s,W/(s*.75))*10,z=d3.zoomIdentity.translate(W/2,h/2).scale(k).translate(-(x-913000)/10,(y-120000)/10);
+     (ms&&!matchMedia('(prefers-reduced-motion:reduce)').matches?sel.transition().duration(ms):sel).call(zoom.transform,z)}
+    $('place').innerHTML=views.map((v,i)=>`<option value="${i}">${v[0]}</option>`).join('');$('place').onchange=e=>go(+e.target.value,700);
+    $('zi').onclick=()=>sel.transition().duration(200).call(zoom.scaleBy,1.7);$('zo').onclick=()=>sel.transition().duration(200).call(zoom.scaleBy,1/1.7);
+    for(const i of['lc','li','ln'])$(i).onchange=ask;$('vc').onchange=()=>{$('calls').hidden=!$('vc').checked;ask()};
+    cv.onkeydown=e=>{const m={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(m){sel.call(zoom.translateBy,m[0]/t.k,m[1]/t.k);e.preventDefault()}else if('+='.includes(e.key))$('zi').click();else if(e.key==='-')$('zo').click()};
+    function pick(e){if(!ready)return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let bd=16,hit=null;
+     for(const[id,k]of[['lc','cats'],['li','inspector'],['ln','nocat']])if($(id).checked)D[k].forEach((c,i)=>{const d=Math.hypot(t.x+c[0]*t.k-x,t.y+Y(c[1])*t.k-y);if(d<bd){bd=d;hit=[k,i]}});
+     const n=hit&&hit[0]==='cats'?hit[1]:-1;if(n!==hot){hot=n;ask()}let msg='';if(hit){const c=D[hit[0]][hit[1]];const n=(v,w)=>`${v} ${w} call${v===1?'':'s'}`;msg=`<b>${esc(c[2])}</b><br>${{cats:'Cat on Catmaps',inspector:`Cat noted by an inspector, ${esc(c[7])}`,nocat:'Bodega with no known cat'}[hit[0]]}<br><b>${['Passed its rat inspection','Failed its rat inspection','No city rat inspection','No rats, but failed for another reason'][c[3]]}</b><br>${n(c[4],'rat')} and ${n(c[5],'mouse')} within 250 ft in two years`+(c.length>6?`<br>Food inspection: ${['no rodent signs written down','signs of mice or unnamed rodents','signs of rats'][c[6]]}`:'')}
+     if(!msg){tip.style.display='none';return}tip.innerHTML=msg;tip.style.display='block';
+     tip.style.left=Math.max(8,Math.min(W-tip.offsetWidth-8,x+14))+'px';tip.style.top=(y+tip.offsetHeight+24>h?y-tip.offsetHeight-12:y+16)+'px'}
+    cv.addEventListener('pointermove',e=>{if(!e.buttons)pick(e)});cv.addEventListener('click',pick);cv.addEventListener('pointerleave',()=>{tip.style.display='none'});
+    sel.call(zoom);
+    const mapRO=new ResizeObserver(()=>{const b=cv.getBoundingClientRect(),first=!W;W=b.width;h=b.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=h*dpr;if(first&&ready)go(0);ask()});mapRO.observe(cv);
+    const re=()=>{colours();ask()};new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);
+    colours();
+    let got=0;const get=async n=>{const r=await fetch('../data/bodega-cats/'+n+'.json');if(!r.ok)throw Error(n);const rd=r.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('load').textContent=`Loading the map… ${(got/1e6).toFixed(1)} MB`}D[n]=JSON.parse(await new Blob(ch).text());if(n==="streets")for(const s of D[n])s[0]=s[0].replace(/\s+/g," ")};
+    Promise.all(['hexes','cats','inspector','nocat','areas','streets'].map(get)).then(()=>{pathA=decode(D.areas.flatMap(a=>a[2]));pathS=[0,1].map(k=>decode(D.streets.filter(s=>s[1]===k).flatMap(s=>s[2])));hm=new Map(D.hexes.map(m=>[m[0]+','+m[1],m]));ready=true;$('load').remove();if(W)go(0);ask()}).catch(()=>{$('load').textContent='The map data didn’t load. Reload the page to try again.'});
+  }
+  </script>
+</body>
+</html>
