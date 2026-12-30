@@ -9,8 +9,8 @@
   const visible = {};   // layer id -> on or off
   const cfg = window.STORY(colors);
 
-  // Views were framed for a map 800 px wide, so zoom out a little on narrower ones.
-  const fit = (zoom) => zoom + Math.max(-1.2, Math.min(0, Math.log2((box.clientWidth || 800) / 800)));
+  // Views were framed for a map of 800 by 600 px, so zoom in a little on bigger maps and out on smaller ones.
+  const fit = (zoom) => zoom + Math.max(-1.2, Math.min(0.5, Math.log2(Math.min((box.clientWidth || 800) / 800, (box.clientHeight || 600) / 600))));
   function readStep(el) {
     const n = (k, d) => (el.dataset[k] !== undefined ? Number(el.dataset[k]) : d);
     return {
@@ -163,7 +163,7 @@
     const io = new IntersectionObserver(
       (entries) => entries.forEach((en) => en.isIntersecting && activate(steps.indexOf(en.target))),
       // On one-column screens the map covers the top half, so a step activates lower down.
-      { rootMargin: window.matchMedia("(max-width: 900px)").matches ? "-65% 0px -25% 0px" : "-45% 0px -45% 0px" }
+      { rootMargin: window.matchMedia("(max-width: 1100px)").matches ? "-65% 0px -25% 0px" : "-45% 0px -45% 0px" }
     );
     steps.forEach((s) => io.observe(s));
   });

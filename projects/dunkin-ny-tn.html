@@ -6,9 +6,9 @@
   <title>New York vs. Tennessee: the Dunkin' wager · Jacob Thompson GIS Portfolio</title>
   <meta name="description" content="A data-backed answer to an office bet: which state has more Dunkin' locations, New York or Tennessee? 2025 data, validated and mapped.">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="../css/style.css?v=20261230b">
+  <link rel="stylesheet" href="../css/style.css?v=20261230e">
 </head>
-<body>
+<body class="project">
   <a class="skip-link" href="#process">Skip to data sources, validation and limits</a>
 
   <header class="band masthead"><div class="in">
@@ -140,7 +140,7 @@
   </p></div></footer>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="../js/config.js?v=20261230b"></script>
+  <script src="../js/config.js?v=20261230e"></script>
   <script>
     // Colors come from js/config.js (c), and are checked in tools/check_contrast.py
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -183,6 +183,6 @@
         : `<b>${esc(p.NAME)} County, ${STATE[p.state] || ""}</b><br>${Number(p.stores) === 1 ? "1 location" : Number(p.stores).toLocaleString("en-US") + " locations"}`,
     });
   </script>
-  <script src="../js/story.js?v=20261230b"></script>
+  <script src="../js/story.js?v=20261230e"></script>
 </body>
 </html>

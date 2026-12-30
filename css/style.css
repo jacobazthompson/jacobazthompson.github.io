@@ -78,10 +78,14 @@ button, select { font: 600 16px var(--body); min-height: 44px; min-width: 44px; 
 @keyframes pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
 
 /* ---------- Project pages: chart and story on the left, key and map on the right ---------- */
-.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px); align-items: start; }
+/* The map column is always at least two thirds of the window, so these pages run edge to edge */
+.project .band { padding-inline: 24px; }
+.project .in { max-width: none; }
+.project .process .in { max-width: 1240px; margin: 0; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) 67vw; column-gap: 28px; align-items: start; }
 .chart-col { grid-column: 1; grid-row: 1; }
 .steps { grid-column: 1; grid-row: 2; padding: 12vh 0 30vh; }
-.map-col { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 16px; height: calc(100vh - 32px); max-height: 860px; min-height: 560px; display: flex; flex-direction: column; }
+.map-col { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 16px; height: calc(100vh - 32px); min-height: 560px; display: flex; flex-direction: column; }
 
 #chart text { font: 500 15px var(--body); fill: var(--ink); }
 #chart .k { font-weight: 700; font-size: 16px; }
@@ -100,7 +104,7 @@ button, select { font: 600 16px var(--body); min-height: 44px; min-width: 44px; 
 .step.is-active::before { width: 100%; }
 .step:last-child { margin-bottom: 0; }
 
-.key { margin: 0 0 12px; font-size: 15px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: center; }
+.key { margin: 0 0 12px; font-size: 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 24px; align-items: center; }
 .key label { display: flex; gap: 10px; align-items: center; min-height: 36px; line-height: 1.25; cursor: pointer; }
 .key input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin: 0; }
 .key svg { flex: none; }
@@ -137,11 +141,11 @@ td, th { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var
 .maplibregl-cooperative-gesture-screen { font: 700 24px/1.2 var(--body); }
 
 /* One column: the map stays pinned at the top while the story scrolls beneath it */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .duo { display: block; }
   .chart-col { margin-bottom: 28px; }
   .map-col { display: contents; }
-  .map-box { position: sticky; top: 0; z-index: 3; height: 52vh; height: 52dvh; margin-inline: calc(-1 * max(5vw, 16px)); background: var(--bg); }
+  .map-box { position: sticky; top: 0; z-index: 3; height: 52vh; height: 52dvh; margin-inline: -24px; background: var(--bg); }
   #story-map { border-radius: 0; }
   .map-foot { margin-top: 12px; }
   .steps { padding: 8vh 0 24vh; }
