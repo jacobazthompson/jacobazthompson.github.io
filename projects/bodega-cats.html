@@ -5,27 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bodega cats vs. rats · Jacob Thompson GIS Portfolio</title>
   <meta name="description" content="Do bodega cats control rats in New York City? A chart and an interactive map of cats, building rat inspections and 311 calls.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../css/style.css?v=20261203">
   <style>
+    :root { --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { font-size: 1.0625rem; line-height: 1.6; }
     .cats { --line: var(--panel-border); --ink: var(--text); --mute: var(--muted); --land: #1d2329; --water: #0b0d10; --road: #343d47; --awn: #ffcb1f; --red: #ef3524; --grey: #8f979f; --blue: #7cc4ff; }
     .cats *, #st * { min-width: 0; }
     .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
     .duo.main { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); }
     .story-header { max-width: 1400px; padding: 24px 16px 36px; }
-    .story-header h1 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); max-width: 46ch; margin: 18px 0 16px; text-wrap: balance; }
-    .story-header .lede { font-size: 1.15rem; line-height: 1.6; color: var(--text); max-width: 64ch; }
-    .story-header .lede strong { color: #ffcb1f; }
+    .story-header h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; max-width: 24em; margin: 18px 0 20px; text-wrap: balance; }
+    .story-header h1 span { display: block; color: #ffcb1f; margin-top: 0.15em; }
+    .story-header .lede { font-size: 1.25rem; line-height: 1.55; color: var(--text); max-width: 60ch; }
+    .story-header .lede strong { font-weight: 700; }
     .stripe { background: #ffcb1f; color: #14181d; padding: 14px 0; margin: 0 0 32px; }
-    .stripe h2 { max-width: 1400px; margin: 0 auto; padding: 0 16px; font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+    .stripe h2 { max-width: 1400px; margin: 0 auto; padding: 0 16px; font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
     .sec { max-width: 1400px; margin: 0 auto; padding: 0 16px 64px; }
-    .sec h3 { font-size: 1.15rem; margin: 0 0 8px; } .sec p, .sec li { max-width: 72ch; }
+    .sec h3 { font-size: 1.3rem; margin: 0 0 8px; } .sec p, .sec li { max-width: 68ch; }
     .sec table { width: 100%; border-collapse: collapse; font-size: 0.92rem; } .sec th, .sec td { text-align: left; padding: 10px 20px 10px 0; border-bottom: 1px solid var(--panel-border); vertical-align: top; } .sec th { color: var(--muted); }
     .sec ol, .sec ul { margin: 0; padding-left: 1.6em; } .sec li { margin: 0 0 10px; }
     .sec .duo + .duo, .table-scroll + .duo { margin-top: 36px; }
-    .note { font-size: 0.85rem; color: var(--muted); margin: 0 0 12px; }
+    .note { font-size: 0.95rem; color: var(--muted); margin: 0 0 12px; }
     .rel { position: relative; }
     #ch { width: 100%; height: 370px; display: block; }
-    #ch text { font: 500 13px var(--font); fill: var(--muted); } #ch .tk { fill: var(--text); } #ch .k { font-weight: 700; fill: var(--text); }
+    #ch text { font: 500 14px var(--font); fill: var(--muted); } #ch .tk { fill: var(--text); } #ch .k { font-weight: 700; fill: var(--text); }
     #catmap { position: relative; height: 700px; background: var(--water); border: 1px solid var(--panel-border); border-radius: var(--radius); overflow: hidden; }
     #cv { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } #cv:active { cursor: grabbing; } #cv:focus-visible { outline-offset: -3px; }
     .go { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: end; }
@@ -33,7 +38,7 @@
     #tip, #ctip { position: absolute; z-index: 2; pointer-events: none; background: var(--text); color: #111; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; line-height: 1.4; display: none; }
     #tip { max-width: 270px; } #ctip { width: 230px; }
     #load { position: absolute; inset: auto 0 16px; text-align: center; font-size: 0.9rem; }
-    .key { margin: 0 0 14px; font-size: 0.88rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: center; }
+    .key { margin: 0 0 14px; font-size: 1rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: center; }
     .key label { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; } .key label > svg, .key label > b { flex: none; }
     .key input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
     .key .q { font: 800 24px/1 var(--font); width: 22px; text-align: center; } .key .o { width: 12px; height: 12px; border: 2px solid; border-radius: 50%; margin: 0 5px; }
@@ -52,7 +57,7 @@
 
   <header class="story-header">
     <a class="back" href="../index.html#bodega-cats">← Back to the map</a>
-    <h1>I wanted to see if cats are an effective biological control against rats: Here’s what I found.</h1>
+    <h1>I wanted to see if cats are an effective biological control against rats: <span>Here’s what I found.</span></h1>
     <p class="lede"><strong>Not for rats, as far as inspectors can see.</strong> Bodegas with a cat had signs of rats as often as similar bodegas without one. But signs of <strong>mice turned up about a third less often</strong>.</p>
   </header>
 
@@ -180,11 +185,11 @@
      world();cx.fillStyle=C.land;cx.fill(pathA);if($('vc').checked)heat();
      cx.strokeStyle=C.road;cx.lineWidth=.9/t.k;if(t.k<.12)cx.stroke(pathA);if(t.k>.045){cx.lineWidth=(t.k>.12?1.6:.7)/t.k;cx.stroke(pathS[1])}if(t.k>.1){cx.lineWidth=.8/t.k;cx.stroke(pathS[0])}
      scr();const P=([x,y])=>[t.x+x*t.k,t.y+Y(y)*t.k],inn=([x,y])=>x>-60&&y>-60&&x<W+60&&y<h+60,R=25*t.k;
-     if(t.k>.35){cx.font='500 13px ui-monospace,Menlo,Consolas,monospace';cx.textAlign='center';const used=[];for(const[n,,ls]of D.streets){if(!n||/ (Exit|Ramp|En|Et|Loop)\b/i.test(n))continue;let x=0,y=0;const l=ls[0];if(!l)continue;let bx=null;for(let i=0;i<l.length;i+=2){x+=l[i];y+=l[i+1];const p=P([x,y]);if(!bx&&p[0]>60&&p[1]>30&&p[0]<W-60&&p[1]<h-20)bx=p}
+     if(t.k>.35){cx.font='500 13px "IBM Plex Sans",system-ui,sans-serif';cx.textAlign='center';const used=[];for(const[n,,ls]of D.streets){if(!n||/ (Exit|Ramp|En|Et|Loop)\b/i.test(n))continue;let x=0,y=0;const l=ls[0];if(!l)continue;let bx=null;for(let i=0;i<l.length;i+=2){x+=l[i];y+=l[i+1];const p=P([x,y]);if(!bx&&p[0]>60&&p[1]>30&&p[0]<W-60&&p[1]<h-20)bx=p}
       if(bx&&!used.some(u=>Math.abs(u[0]-bx[0])<120&&Math.abs(u[1]-bx[1])<24)){used.push(bx);cx.strokeStyle=C.bg;cx.lineWidth=3;cx.strokeText(n,...bx);cx.fillStyle=C.ink;cx.fillText(n,...bx)}}}
      const dot=(p,r,f,st,di)=>{cx.beginPath();if(di){cx.moveTo(p[0],p[1]-r);cx.lineTo(p[0]+r,p[1]);cx.lineTo(p[0],p[1]+r);cx.lineTo(p[0]-r,p[1]);cx.closePath()}else cx.arc(...p,r,0,7);cx.fillStyle=f;cx.strokeStyle=st;cx.lineWidth=t.k>.06?1.4:.6;cx.fill();cx.stroke()},z=Math.min(7,2.6+t.k*22);
      if($('ln').checked)for(const f of[2,0,3,1])for(const m of D.nocat)if(m[3]===f){const p=P(m);if(inn(p))dot(p,Math.min(8,(f===2?1.6:2.4)+t.k*20),C.f[f],C.bg)}
-     if($('li').checked){const fs=Math.round(Math.min(30,15+t.k*45));cx.font=`800 ${fs}px ui-monospace,Menlo,Consolas,monospace`;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=4;cx.strokeStyle='#1b1613';for(const f of[2,0,3,1]){cx.fillStyle=C.f[f];for(const m of D.inspector)if(m[3]===f){const p=P(m);if(inn(p)){cx.strokeText('?',...p);cx.fillText('?',...p)}}}cx.textBaseline='alphabetic'}
+     if($('li').checked){const fs=Math.round(Math.min(30,15+t.k*45));cx.font=`800 ${fs}px "IBM Plex Sans",system-ui,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=4;cx.strokeStyle='#1b1613';for(const f of[2,0,3,1]){cx.fillStyle=C.f[f];for(const m of D.inspector)if(m[3]===f){const p=P(m);if(inn(p)){cx.strokeText('?',...p);cx.fillText('?',...p)}}}cx.textBaseline='alphabetic'}
      if($('lc').checked)for(const f of[2,0,3,1])D.cats.forEach((c,i)=>{if(c[3]!==f)return;const p=P(c);if(!inn(p))return;if(R>10){cx.beginPath();cx.arc(...p,R,0,7);cx.strokeStyle=C.ink;cx.lineWidth=2;cx.stroke()}cat(p[0],p[1],Math.min(13,Math.max(6,4.5+t.k*60)),i===hot,C.f[c[3]])})}
     const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
     const zoom=d3.zoom().scaleExtent([.008,2]).on('zoom',e=>{t=e.transform;tip.style.display='none';ask()}),sel=d3.select(cv);
@@ -204,7 +209,7 @@
     sel.call(zoom);
     const mapRO=new ResizeObserver(()=>{const b=cv.getBoundingClientRect(),first=!W;W=b.width;h=b.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=h*dpr;if(first&&ready)go(0);ask()});mapRO.observe(cv);
     const re=()=>{colours();ask()};new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);
-    colours();
+    colours();document.fonts.ready.then(ask);
     let got=0;const get=async n=>{const r=await fetch('../data/bodega-cats/'+n+'.json');if(!r.ok)throw Error(n);const rd=r.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('load').textContent=`Loading the map… ${(got/1e6).toFixed(1)} MB`}D[n]=JSON.parse(await new Blob(ch).text());if(n==="streets")for(const s of D[n])s[0]=s[0].replace(/\s+/g," ")};
     Promise.all(['hexes','cats','inspector','nocat','areas','streets'].map(get)).then(()=>{pathA=decode(D.areas.flatMap(a=>a[2]));pathS=[0,1].map(k=>decode(D.streets.filter(s=>s[1]===k).flatMap(s=>s[2])));hm=new Map(D.hexes.map(m=>[m[0]+','+m[1],m]));ready=true;$('load').remove();if(W)go(0);ask()}).catch(()=>{$('load').textContent='The map data didn’t load. Reload the page to try again.'});
   }
